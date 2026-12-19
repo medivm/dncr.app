@@ -67,7 +67,7 @@
           "@type": "Event",
           "name": "DNCR Sunday Livestream — Rico Cassaza, Enea & Tashi",
           "startDate": "2026-12-27T14:00:00+07:00",
-          "endDate": "2026-12-27T16:30:00+07:00",
+          "endDate": "2026-12-27T17:30:00+07:00",
           "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
           "eventStatus": "https://schema.org/EventScheduled",
           "location": {
@@ -77,7 +77,7 @@
           "organizer": {
             "@id": "https://dncr.app/#station"
           },
-          "description": "Rico Cassaza, Tashi & Enea Interview (14:00–14:30 ICT), Rico Cassaza Live (14:30–15:00 ICT), Enea Live (15:00–15:30 ICT), and Tashi DJ Set (15:30–16:30 ICT)."
+          "description": "Rico Cassaza, Tashi & Enea Interview (14:00–14:30 ICT), Rico Cassaza Live (14:30–15:30 ICT), Enea Live (15:30–16:30 ICT), and Tashi DJ Set (16:30–17:30 ICT)."
         },
         {
           "@type": "ItemList",
@@ -1700,7 +1700,7 @@
         {
           id: "2026-12-27",
           startIso: "2026-12-27T14:00:00+07:00",
-          endIso: "2026-12-27T16:30:00+07:00",
+          endIso: "2026-12-27T17:30:00+07:00",
           summaryGuests: "Rico Cassaza, Enea & Tashi",
           slots: [
             {
@@ -1713,23 +1713,23 @@
             },
             {
               startIso: "2026-12-27T14:30:00+07:00",
-              endIso: "2026-12-27T15:00:00+07:00",
+              endIso: "2026-12-27T15:30:00+07:00",
               guest: "Rico Cassaza",
               type: "Live",
               instagram: "https://www.instagram.com/ricocasazza_music/",
               handle: "@ricocasazza_music",
             },
             {
-              startIso: "2026-12-27T15:00:00+07:00",
-              endIso: "2026-12-27T15:30:00+07:00",
+              startIso: "2026-12-27T15:30:00+07:00",
+              endIso: "2026-12-27T16:30:00+07:00",
               guest: "Enea",
               type: "Live",
               instagram: "https://www.instagram.com/enealefons.ofcl/",
               handle: "@enealefons.ofcl",
             },
             {
-              startIso: "2026-12-27T15:30:00+07:00",
-              endIso: "2026-12-27T16:30:00+07:00",
+              startIso: "2026-12-27T16:30:00+07:00",
+              endIso: "2026-12-27T17:30:00+07:00",
               guest: "Tashi",
               type: "DJ Set",
               instagram: "https://www.instagram.com/tashi_irl/",
@@ -1855,7 +1855,7 @@
       function getSessionCategories(item) {
         const text = `${item.title || ""} ${item.description || ""}`.toLowerCase();
         const cats = new Set();
-        if (/interview|talk|episode|grassroots|conversation|q&a/.test(text)) {
+        if (item.kind === "stream" || /dncr on the air|interview|talk|episode|grassroots|conversation|q&a/.test(text)) {
           cats.add("interview");
         }
         if (/\bdncr(?:\s+\d+)?\s*x\b|\bđncr(?:\s+\d+)?\s*x\b|in the dark|festival|cafe|femme commune|surf & turf|secret guests|red ruby|kong72|bassis|waats|turntables|piu piu|slice club|corner music|nhà bar|chăm chỉ|space garden/.test(text)) {
@@ -2497,6 +2497,7 @@
             byId.set(item.videoId, {
               ...item,
               ...existing,
+              kind: existing.kind || item.kind || "video",
               duration: existing.duration || item.duration || "",
               publishedText: existing.publishedText || item.publishedText || "",
               description: existing.description || item.description || "",
