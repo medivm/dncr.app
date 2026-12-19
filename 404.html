@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Signal Not Found · Da Nang Community Radio</title>
+  <meta name="description" content="This page could not be found on Da Nang Community Radio." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .not-found-section {
+      min-height: 58vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 1.25rem;
+      gap: 1rem;
+    }
+
+    .not-found-code {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 0.3rem 0.75rem;
+      border: 1px solid rgba(224, 79, 51, 0.45);
+      background-color: var(--accent-soft);
+    }
+
+    .not-found-title {
+      font-family: var(--display);
+      font-size: clamp(1.6rem, 3.8vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .not-found-copy {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 48ch;
+      line-height: 1.6;
+    }
+
+    .not-found-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="telemetry-bar" role="region" aria-label="Da Nang Broadcast Telemetry">
+    <div class="telemetry-inner">
+      <div class="telemetry-group">
+        <span class="telemetry-coords">16.0544° N · 108.2022° E</span>
+        <span class="telemetry-sep telemetry-coords" aria-hidden="true">/</span>
+        <span>DA NANG <strong id="danang-clock" class="telemetry-clock">--:--:--</strong> ICT</span>
+        <span class="telemetry-sep telemetry-weather-wrap" aria-hidden="true">/</span>
+        <span id="danang-weather" class="telemetry-weather-wrap">CENTRAL VIETNAM</span>
+      </div>
+      <div class="telemetry-group telemetry-status-group">
+        <span>SIGNAL LOST · 404</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img
+          class="brand-logo"
+          src="/dncr-logo.png"
+          alt="DNCR — Da Nang Community Radio"
+          width="480"
+          height="141"
+        />
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name">Da Nang Community Radio</span>
+          <span class="brand-location">Audiovisual Radio · Central Vietnam</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="/">On Air</a>
+        <a class="nav-link" href="/#schedule">Schedule</a>
+        <a class="nav-link" href="/#archive-grid">Archive</a>
+        <a class="nav-link" href="/#about">About</a>
+        <a class="nav-link nav-link-accent" href="/get-involved">Get Involved</a>
+      </nav>
+
+      <div class="header-meta">
+        <button
+          id="mobile-menu-btn"
+          class="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+        >≡</button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation">
+    <a class="mobile-nav-link" href="/"><span>On Air</span><span>→</span></a>
+    <a class="mobile-nav-link" href="/#schedule"><span>Upcoming Schedule</span><span>→</span></a>
+    <a class="mobile-nav-link" href="/#archive-grid"><span>Full Archive</span><span>→</span></a>
+    <a class="mobile-nav-link" href="/#about"><span>About DNCR</span><span>→</span></a>
+    <a class="mobile-nav-link is-accent" href="/get-involved"><span>Get Involved</span><span>→</span></a>
+  </nav>
+
+  <main class="main-content">
+    <section class="not-found-section">
+      <span class="not-found-code">Error 404 · Off Frequency</span>
+      <h1 class="not-found-title">Signal not found.</h1>
+      <p class="not-found-copy">
+        The link you followed doesn't match any broadcast, schedule, or page on Da Nang Community Radio.
+      </p>
+      <div class="not-found-actions">
+        <a class="btn btn-accent" href="/">Back to On Air →</a>
+        <a class="btn" href="/#schedule">Upcoming Schedule</a>
+        <a class="btn" href="/#archive-grid">Browse Archive</a>
+        <a class="btn" href="/get-involved">Get Involved</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>DA NANG COMMUNITY RADIO — AUDIOVISUAL RADIO FROM CENTRAL VIETNAM</span>
+      <div class="footer-links">
+        <a href="/">On Air</a>
+        <a href="/#schedule">Schedule</a>
+        <a href="/get-involved">Get Involved</a>
+        <a href="mailto:hello@dncr.app">hello@dncr.app</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/telemetry.js"></script>
+</body>
+</html>
