@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Involved — Da Nang Community Radio</title>
+  <meta name="description" content="Pitch a DJ set, live electronic performance, or interview on Da Nang Community Radio, or volunteer behind the scenes with the DNCR crew in central Vietnam." />
+  <link rel="canonical" href="https://dncr.app/get-involved" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Da Nang Community Radio" />
+  <meta property="og:title" content="Get Involved — Da Nang Community Radio" />
+  <meta property="og:description" content="Host a Sunday broadcast or volunteer with the DNCR audio, camera, lighting, design, and editorial crew in Da Nang." />
+  <meta property="og:url" content="https://dncr.app/get-involved" />
+  <meta property="og:image" content="https://i.ytimg.com/vi/JRAvf25DlcE/hqdefault.jpg" />
+  <meta property="og:image:alt" content="Da Nang Community Radio — Get Involved" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Get Involved — Da Nang Community Radio" />
+  <meta name="twitter:description" content="Host a Sunday broadcast or volunteer with the DNCR crew in Da Nang, central Vietnam." />
+  <meta name="twitter:image" content="https://i.ytimg.com/vi/JRAvf25DlcE/hqdefault.jpg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .page-intro {
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .page-title {
+      font-family: var(--display);
+      font-size: clamp(1.5rem, 3.2vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 0.6rem;
+    }
+
+    .page-lead {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 66ch;
+      line-height: 1.6;
+    }
+
+    /* Dual-track role switcher */
+    .role-switcher {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .role-tab {
+      text-align: left;
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .role-tab:hover {
+      border-color: var(--border-strong);
+      background-color: var(--surface-hover);
+    }
+
+    .role-tab.is-active {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .role-tab-kicker {
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .role-tab-title {
+      font-family: var(--display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .role-tab-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Main two-column layout */
+    .involved-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.9fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .form-panel {
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 1.5rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+
+    .field.is-full {
+      grid-column: 1 / -1;
+    }
+
+    .field-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .field-req {
+      color: var(--accent);
+      margin-left: 2px;
+    }
+
+    .field-input,
+    .field-select,
+    .field-textarea {
+      width: 100%;
+      padding: 0.62rem 0.78rem;
+      border: 1px solid var(--border);
+      background-color: #0e0e0d;
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      line-height: 1.45;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .field-textarea {
+      min-height: 118px;
+      resize: vertical;
+    }
+
+    .field-input::placeholder,
+    .field-textarea::placeholder {
+      color: var(--muted);
+      opacity: 0.65;
+    }
+
+    .field-input:focus,
+    .field-select:focus,
+    .field-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #131311;
+    }
+
+    .field-input.is-invalid,
+    .field-select.is-invalid,
+    .field-textarea.is-invalid {
+      border-color: #f06449;
+    }
+
+    .field-error {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: #ff8b75;
+    }
+
+    .field-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Multi-select crew role chips */
+    .crew-roles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    .crew-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid var(--border);
+      background-color: #0e0e0d;
+      font-size: 0.82rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .crew-chip input {
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .crew-chip:has(input:checked) {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--text);
+    }
+
+    /* Spam honeypot field */
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .form-actions {
+      margin-top: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .form-status {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .form-status.is-error {
+      color: #ff8b75;
+    }
+
+    /* Confirmation Summary Panel */
+    .confirmation-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .confirm-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.28rem 0.65rem;
+      border: 1px solid var(--accent);
+      background-color: var(--accent-soft);
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+      width: fit-content;
+    }
+
+    .confirm-title {
+      font-family: var(--display);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .confirm-copy {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .summary-box {
+      border: 1px solid var(--border);
+      background-color: #0b0b0a;
+      padding: 1rem;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      line-height: 1.6;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .confirm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    /* Guidelines Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .sidebar-card {
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .sidebar-title {
+      font-family: var(--display);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .sidebar-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .sidebar-list li {
+      padding-left: 0.85rem;
+      position: relative;
+    }
+
+    .sidebar-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .sidebar-meta {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .sidebar-meta a {
+      color: var(--accent);
+      border-bottom: 1px solid rgba(224, 79, 51, 0.4);
+    }
+
+    .sidebar-meta a:hover {
+      border-color: var(--accent);
+    }
+
+    @media (max-width: 900px) {
+      .involved-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .role-switcher,
+      .form-grid,
+      .crew-roles-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-panel {
+        padding: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="telemetry-bar" role="region" aria-label="Da Nang Broadcast Telemetry">
+    <div class="telemetry-inner">
+      <div class="telemetry-group">
+        <span class="telemetry-coords">16.0544° N · 108.2022° E</span>
+        <span class="telemetry-sep telemetry-coords" aria-hidden="true">/</span>
+        <span>DA NANG <strong id="danang-clock" class="telemetry-clock">--:--:--</strong> ICT</span>
+        <span class="telemetry-sep telemetry-weather-wrap" aria-hidden="true">/</span>
+        <span id="danang-weather" class="telemetry-weather-wrap">CENTRAL VIETNAM</span>
+      </div>
+      <div class="telemetry-group telemetry-status-group">
+        <span>APPLICATIONS OPEN · 2027</span>
+        <span class="vu-meter" aria-hidden="true">
+          <span class="vu-bar"></span>
+          <span class="vu-bar"></span>
+          <span class="vu-bar"></span>
+          <span class="vu-bar"></span>
+          <span class="vu-bar"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img
+          class="brand-logo"
+          src="/dncr-logo.png"
+          alt="DNCR — Da Nang Community Radio"
+          width="480"
+          height="141"
+        />
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name">Da Nang Community Radio</span>
+          <span class="brand-location">Audiovisual Radio · Central Vietnam</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="/">On Air</a>
+        <a class="nav-link" href="/#schedule">Schedule</a>
+        <a class="nav-link" href="/#archive-grid">Archive</a>
+        <a class="nav-link" href="/#about">About</a>
+        <a class="nav-link nav-link-accent is-active" href="/get-involved">Get Involved</a>
+      </nav>
+
+      <div class="header-meta">
+        <div class="status-indicator">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Open Call</span>
+        </div>
+        <a
+          class="channel-link"
+          href="https://www.youtube.com/@DaNangCommunityRadio"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          YouTube ↗
+        </a>
+        <button
+          id="mobile-menu-btn"
+          class="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+        >≡</button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation">
+    <a class="mobile-nav-link" href="/"><span>On Air</span><span>→</span></a>
+    <a class="mobile-nav-link" href="/#schedule"><span>Upcoming Schedule</span><span>→</span></a>
+    <a class="mobile-nav-link" href="/#archive-grid"><span>Full Archive</span><span>→</span></a>
+    <a class="mobile-nav-link" href="/#about"><span>About DNCR</span><span>→</span></a>
+    <a class="mobile-nav-link is-accent" href="/get-involved"><span>Get Involved</span><span>→</span></a>
+    <a class="mobile-nav-link" href="https://www.youtube.com/@DaNangCommunityRadio" target="_blank" rel="noopener noreferrer"><span>YouTube Channel</span><span>↗</span></a>
+  </nav>
+
+  <main class="main-content">
+    <section class="page-intro">
+      <span class="page-eyebrow">Community Open Call · Jan–Feb 2027</span>
+      <h1 class="page-title">Get Involved with DNCR</h1>
+      <p class="page-lead">
+        Da Nang Community Radio runs on artists, selectors, sound engineers, filmmakers, designers, and neighbors. Choose a track below to pitch a Sunday broadcast or join the production crew.
+      </p>
+    </section>
+
+    <div class="role-switcher" role="tablist" aria-label="Choose how to get involved">
+      <button
+        id="tab-host"
+        class="role-tab is-active"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panel-host"
+      >
+        <span class="role-tab-kicker">Track 01 · On Air</span>
+        <span class="role-tab-title">Host a Show / DJ Set</span>
+        <span class="role-tab-desc">Pitch a DJ set, live hardware act, interview, or takeover for a Sunday ICT window.</span>
+      </button>
+
+      <button
+        id="tab-volunteer"
+        class="role-tab"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-volunteer"
+      >
+        <span class="role-tab-kicker">Track 02 · Crew</span>
+        <span class="role-tab-title">Volunteer with DNCR</span>
+        <span class="role-tab-desc">Help run audio, cameras, lighting, graphics, social media, or artist hospitality.</span>
+      </button>
+    </div>
+
+    <div class="involved-layout">
+      <div class="form-panel">
+        <!-- HOST A SHOW FORM -->
+        <form id="panel-host" role="tabpanel" aria-labelledby="tab-host" novalidate>
+          <div class="hp-field" aria-hidden="true">
+            <label for="host-website">Website</label>
+            <input id="host-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" for="host-name">Name / Artist Name<span class="field-req">*</span></label>
+              <input id="host-name" name="name" class="field-input" type="text" required placeholder="e.g. DJ Name / Project" />
+              <span class="field-error hidden" data-error-for="host-name"></span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="host-email">Email<span class="field-req">*</span></label>
+              <input id="host-email" name="email" class="field-input" type="email" required placeholder="you@domain.com" />
+              <span class="field-error hidden" data-error-for="host-email"></span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="host-instagram">Instagram</label>
+              <input id="host-instagram" name="instagram" class="field-input" type="text" placeholder="@handle or profile URL" />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="host-location">Location / Visiting Dates</label>
+              <input id="host-location" name="location" class="field-input" type="text" placeholder="e.g. Da Nang local / Visiting Jan 12–20" />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="host-format">Show Format<span class="field-req">*</span></label>
+              <select id="host-format" name="format" class="field-select" required>
+                <option value="">Select format…</option>
+                <option value="DJ Set">DJ Set (60 min)</option>
+                <option value="Live Set">Live Set / Hardware / Hybrid</option>
+                <option value="Interview & Talk">Interview &amp; Talk (30 min)</option>
+                <option value="Collective Takeover">Collective / Label Takeover (2–4 hrs)</option>
+              </select>
+              <span class="field-error hidden" data-error-for="host-format"></span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="host-window">Preferred Sunday ICT Window</label>
+              <select id="host-window" name="window" class="field-select">
+                <option value="Flexible (any open Sunday ICT slot)">Flexible — any open Sunday</option>
+                <option value="Jan 2027 — Sun 14:00–16:00 ICT">Jan 2027 · 14:00–16:00 ICT</option>
+                <option value="Jan 2027 — Sun 16:00–18:00 ICT">Jan 2027 · 16:00–18:00 ICT</option>
+                <option value="Feb 2027 — Sun 14:00–16:00 ICT">Feb 2027 · 14:00–16:00 ICT</option>
+                <option value="Feb 2027 — Sun 16:00–18:00 ICT">Feb 2027 · 16:00–18:00 ICT</option>
+                <option value="Midweek pre-record (flexible)">Midweek pre-record (flexible)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="host-genres">Genres / Sounds</label>
+              <input id="host-genres" name="genres" class="field-input" type="text" placeholder="e.g. Deep House, Dub, Breakbeat, Ambient" />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="host-mix">Mix / Clip Link</label>
+              <input id="host-mix" name="mixLink" class="field-input" type="url" placeholder="https://soundcloud.com/..." />
+              <span class="field-error hidden" data-error-for="host-mix"></span>
+            </div>
+
+            <div class="field is-full">
+              <label class="field-label" for="host-bio">Show Concept &amp; Bio<span class="field-req">*</span></label>
+              <textarea id="host-bio" name="bio" class="field-textarea" required placeholder="Tell us about your sound, any special gear or collaborators, and what you'd like to share on DNCR."></textarea>
+              <span class="field-error hidden" data-error-for="host-bio"></span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <span id="host-status" class="form-status">Prepares a formatted pitch ready to email to hello@dncr.app.</span>
+            <button class="btn btn-accent" type="submit">Review &amp; Send Pitch →</button>
+          </div>
+        </form>
+
+        <!-- VOLUNTEER FORM -->
+        <form id="panel-volunteer" class="hidden" role="tabpanel" aria-labelledby="tab-volunteer" novalidate>
+          <div class="hp-field" aria-hidden="true">
+            <label for="vol-website">Website</label>
+            <input id="vol-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" for="vol-name">Name<span class="field-req">*</span></label>
+              <input id="vol-name" name="name" class="field-input" type="text" required placeholder="Your full name" />
+              <span class="field-error hidden" data-error-for="vol-name"></span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="vol-email">Email<span class="field-req">*</span></label>
+              <input id="vol-email" name="email" class="field-input" type="email" required placeholder="you@domain.com" />
+              <span class="field-error hidden" data-error-for="vol-email"></span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="vol-instagram">Instagram</label>
+              <input id="vol-instagram" name="instagram" class="field-input" type="text" placeholder="@handle or profile URL" />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="vol-location">Location</label>
+              <input id="vol-location" name="location" class="field-input" type="text" placeholder="e.g. Da Nang, Hoi An, Remote" />
+            </div>
+
+            <div class="field is-full">
+              <span class="field-label">Crew Roles (Select one or more)<span class="field-req">*</span></span>
+              <div class="crew-roles-grid">
+                <label class="crew-chip"><input type="checkbox" name="roles" value="Audio & Stream Tech" /><span>Audio &amp; Stream Tech</span></label>
+                <label class="crew-chip"><input type="checkbox" name="roles" value="Camera & Video" /><span>Camera &amp; Video</span></label>
+                <label class="crew-chip"><input type="checkbox" name="roles" value="Lighting & Set Design" /><span>Lighting &amp; Set Design</span></label>
+                <label class="crew-chip"><input type="checkbox" name="roles" value="Graphic Design & Motion" /><span>Graphic Design &amp; Motion</span></label>
+                <label class="crew-chip"><input type="checkbox" name="roles" value="Social Media & Editorial" /><span>Social Media &amp; Editorial</span></label>
+                <label class="crew-chip"><input type="checkbox" name="roles" value="Artist Hospitality" /><span>Artist Hospitality</span></label>
+              </div>
+              <span class="field-error hidden" data-error-for="vol-roles"></span>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="vol-availability">Availability</label>
+              <input id="vol-availability" name="availability" class="field-input" type="text" placeholder="e.g. Sundays 13:00–18:00 ICT, remote weekdays" />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="vol-portfolio">Portfolio / Work Link</label>
+              <input id="vol-portfolio" name="portfolio" class="field-input" type="url" placeholder="https://..." />
+              <span class="field-error hidden" data-error-for="vol-portfolio"></span>
+            </div>
+
+            <div class="field is-full">
+              <label class="field-label" for="vol-experience">Experience &amp; Why DNCR<span class="field-req">*</span></label>
+              <textarea id="vol-experience" name="experience" class="field-textarea" required placeholder="Share a bit about your background, skills you'd like to practice, and what excites you about community radio in Da Nang."></textarea>
+              <span class="field-error hidden" data-error-for="vol-experience"></span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <span id="vol-status" class="form-status">Prepares a formatted summary ready to email to hello@dncr.app.</span>
+            <button class="btn btn-accent" type="submit">Review &amp; Send Application →</button>
+          </div>
+        </form>
+
+        <!-- CONFIRMATION STATE -->
+        <div id="confirmation-panel" class="confirmation-panel hidden" aria-live="polite">
+          <span class="confirm-badge">✓ Ready to Send</span>
+          <h2 id="confirm-title" class="confirm-title">Submission Summary Prepared</h2>
+          <p id="confirm-copy" class="confirm-copy">
+            Your details look good. Send this summary straight to our team via email, or copy it to paste into Instagram DM or your preferred mail app.
+          </p>
+          <pre id="summary-box" class="summary-box"></pre>
+          <div class="confirm-actions">
+            <a id="mailto-btn" class="btn btn-accent" href="mailto:hello@dncr.app">Send via Email ↗</a>
+            <button id="copy-summary-btn" class="btn" type="button">Copy Summary</button>
+            <button id="reset-form-btn" class="btn" type="button">Edit / Submit Another</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="sidebar" aria-label="Guidelines and Contact">
+        <div class="sidebar-card">
+          <h2 class="sidebar-title">Broadcast Guidelines</h2>
+          <ul class="sidebar-list">
+            <li>Live broadcasts run Sundays <strong>14:00–18:00 ICT (UTC+7)</strong> from Da Nang.</li>
+            <li>Standard DJ sets are 60 minutes; interviews are 30 minutes; live hardware sets can be 30–60 minutes.</li>
+            <li>All styles welcome — underground electronic, vinyl, world, dub, jazz, ambient, hip-hop, and experimental.</li>
+            <li>Please arrive 30 minutes early for audio/video check and camera framing.</li>
+          </ul>
+        </div>
+
+        <div class="sidebar-card">
+          <h2 class="sidebar-title">Open Sunday Dates</h2>
+          <p class="sidebar-meta">
+            <strong>Jan 2027:</strong> 3, 10, 17, 24, 31<br />
+            <strong>Feb 2027:</strong> 7, 14, 21, 28
+          </p>
+          <p class="field-hint">
+            See confirmed December sessions on the <a href="/#schedule" style="text-decoration: underline;">Upcoming Schedule</a>.
+          </p>
+        </div>
+
+        <div class="sidebar-card">
+          <h2 class="sidebar-title">Community Values</h2>
+          <ul class="sidebar-list">
+            <li>Respect artists, volunteers, venues, and viewers — zero tolerance for harassment or discrimination.</li>
+            <li>DNCR is independent and community-powered. Clear communication and reliability keep the stream on air.</li>
+          </ul>
+        </div>
+
+        <div class="sidebar-card">
+          <h2 class="sidebar-title">Direct Contact</h2>
+          <p class="sidebar-meta">
+            Email: <a href="mailto:hello@dncr.app">hello@dncr.app</a><br />
+            YouTube: <a href="https://www.youtube.com/@DaNangCommunityRadio" target="_blank" rel="noopener noreferrer">@DaNangCommunityRadio ↗</a><br />
+            Instagram: <a href="https://www.instagram.com/danangcommunityradio/" target="_blank" rel="noopener noreferrer">@danangcommunityradio ↗</a>
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>DA NANG COMMUNITY RADIO — AUDIOVISUAL RADIO FROM CENTRAL VIETNAM</span>
+      <div class="footer-links">
+        <a href="/">On Air</a>
+        <a href="/#schedule">Schedule</a>
+        <a href="/#archive-grid">Archive</a>
+        <a href="mailto:hello@dncr.app">hello@dncr.app</a>
+        <a href="https://www.youtube.com/@DaNangCommunityRadio" target="_blank" rel="noopener noreferrer">@DaNangCommunityRadio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/telemetry.js"></script>
+  <script>
+    (function () {
+      // Optional server endpoint hook (leave empty for client-side email/copy flow)
+      const FORM_ENDPOINT = "";
+      const CONTACT_EMAIL = "hello@dncr.app";
+
+      const tabHost = document.getElementById("tab-host");
+      const tabVolunteer = document.getElementById("tab-volunteer");
+      const panelHost = document.getElementById("panel-host");
+      const panelVolunteer = document.getElementById("panel-volunteer");
+      const confirmationPanel = document.getElementById("confirmation-panel");
+      const confirmTitle = document.getElementById("confirm-title");
+      const confirmCopy = document.getElementById("confirm-copy");
+      const summaryBox = document.getElementById("summary-box");
+      const mailtoBtn = document.getElementById("mailto-btn");
+      const copySummaryBtn = document.getElementById("copy-summary-btn");
+      const resetFormBtn = document.getElementById("reset-form-btn");
+
+      let activeRole = "host";
+      let lastSummaryText = "";
+
+      function setRole(role, { updateUrl = true } = {}) {
+        activeRole = role === "volunteer" ? "volunteer" : "host";
+        const isHost = activeRole === "host";
+
+        tabHost.classList.toggle("is-active", isHost);
+        tabHost.setAttribute("aria-selected", String(isHost));
+        tabVolunteer.classList.toggle("is-active", !isHost);
+        tabVolunteer.setAttribute("aria-selected", String(!isHost));
+
+        confirmationPanel.classList.add("hidden");
+        panelHost.classList.toggle("hidden", !isHost);
+        panelVolunteer.classList.toggle("hidden", isHost);
+
+        if (updateUrl) {
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.set("role", activeRole);
+            window.history.replaceState(null, "", url.pathname + url.search);
+          } catch (_) {
+            // Ignore in restricted contexts
+          }
+        }
+      }
+
+      tabHost.addEventListener("click", () => setRole("host"));
+      tabVolunteer.addEventListener("click", () => setRole("volunteer"));
+
+      // Initialize role from ?role= query param
+      const initialRole = new URLSearchParams(window.location.search).get("role");
+      setRole(initialRole === "volunteer" ? "volunteer" : "host", { updateUrl: false });
+
+      function setFieldError(id, message) {
+        const errEl = document.querySelector(`[data-error-for="${id}"]`);
+        const input = document.getElementById(id);
+        if (input) input.classList.toggle("is-invalid", Boolean(message));
+        if (errEl) {
+          errEl.textContent = message || "";
+          errEl.classList.toggle("hidden", !message);
+        }
+      }
+
+      function clearErrors(form) {
+        form.querySelectorAll(".field-error").forEach((el) => {
+          el.textContent = "";
+          el.classList.add("hidden");
+        });
+        form.querySelectorAll(".is-invalid").forEach((el) => el.classList.remove("is-invalid"));
+      }
+
+      function isValidEmail(val) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+      }
+
+      function isValidUrl(val) {
+        if (!val) return true;
+        try {
+          const u = new URL(val);
+          return u.protocol === "http:" || u.protocol === "https:";
+        } catch (_) {
+          return false;
+        }
+      }
+
+      async function handleSubmission(role, payload, subject, summaryText, statusEl) {
+        lastSummaryText = summaryText;
+        summaryBox.textContent = summaryText;
+        mailtoBtn.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summaryText)}`;
+
+        let sentRemotely = false;
+        if (FORM_ENDPOINT) {
+          try {
+            statusEl.textContent = "Submitting…";
+            const res = await fetch(FORM_ENDPOINT, {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ role, ...payload }),
+            });
+            sentRemotely = res.ok;
+          } catch (_) {
+            sentRemotely = false;
+          }
+        }
+
+        if (sentRemotely) {
+          confirmTitle.textContent = "Submission Received";
+          confirmCopy.textContent = "Thanks for reaching out to DNCR! We received your submission and kept a copy below for your records or direct email follow-up.";
+        } else {
+          confirmTitle.textContent = "Submission Summary Prepared";
+          confirmCopy.textContent = "Click \"Send via Email ↗\" to send this pre-filled message to hello@dncr.app, or copy the summary to paste anywhere.";
+        }
+
+        panelHost.classList.add("hidden");
+        panelVolunteer.classList.add("hidden");
+        confirmationPanel.classList.remove("hidden");
+        confirmationPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      panelHost.addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearErrors(panelHost);
+
+        // Honeypot check
+        if (document.getElementById("host-website").value.trim()) return;
+
+        const name = document.getElementById("host-name").value.trim();
+        const email = document.getElementById("host-email").value.trim();
+        const instagram = document.getElementById("host-instagram").value.trim();
+        const location = document.getElementById("host-location").value.trim();
+        const format = document.getElementById("host-format").value.trim();
+        const win = document.getElementById("host-window").value.trim();
+        const genres = document.getElementById("host-genres").value.trim();
+        const mixLink = document.getElementById("host-mix").value.trim();
+        const bio = document.getElementById("host-bio").value.trim();
+        const statusEl = document.getElementById("host-status");
+
+        let valid = true;
+        if (!name) { setFieldError("host-name", "Please enter your name or artist name."); valid = false; }
+        if (!email || !isValidEmail(email)) { setFieldError("host-email", "Please enter a valid email address."); valid = false; }
+        if (!format) { setFieldError("host-format", "Please select a show format."); valid = false; }
+        if (!isValidUrl(mixLink)) { setFieldError("host-mix", "Please enter a full URL starting with https://"); valid = false; }
+        if (!bio || bio.length < 15) { setFieldError("host-bio", "Please share a short concept or bio (at least 15 characters)."); valid = false; }
+
+        if (!valid) {
+          statusEl.textContent = "Please fix the highlighted fields above.";
+          statusEl.classList.add("is-error");
+          return;
+        }
+        statusEl.classList.remove("is-error");
+
+        const summary = [
+          "DNCR — Show / DJ Set Pitch",
+          "--------------------------------",
+          `Name / Artist: ${name}`,
+          `Email: ${email}`,
+          `Instagram: ${instagram || "—"}`,
+          `Location / Dates: ${location || "—"}`,
+          `Show Format: ${format}`,
+          `Preferred Sunday Window: ${win}`,
+          `Genres / Sounds: ${genres || "—"}`,
+          `Mix / Clip Link: ${mixLink || "—"}`,
+          "",
+          "Show Concept & Bio:",
+          bio,
+        ].join("\n");
+
+        handleSubmission(
+          "host",
+          { name, email, instagram, location, format, window: win, genres, mixLink, bio },
+          `[DNCR Show Pitch] ${name} (${format})`,
+          summary,
+          statusEl
+        );
+      });
+
+      panelVolunteer.addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearErrors(panelVolunteer);
+
+        // Honeypot check
+        if (document.getElementById("vol-website").value.trim()) return;
+
+        const name = document.getElementById("vol-name").value.trim();
+        const email = document.getElementById("vol-email").value.trim();
+        const instagram = document.getElementById("vol-instagram").value.trim();
+        const location = document.getElementById("vol-location").value.trim();
+        const roles = Array.from(panelVolunteer.querySelectorAll('input[name="roles"]:checked')).map((el) => el.value);
+        const availability = document.getElementById("vol-availability").value.trim();
+        const portfolio = document.getElementById("vol-portfolio").value.trim();
+        const experience = document.getElementById("vol-experience").value.trim();
+        const statusEl = document.getElementById("vol-status");
+
+        let valid = true;
+        if (!name) { setFieldError("vol-name", "Please enter your name."); valid = false; }
+        if (!email || !isValidEmail(email)) { setFieldError("vol-email", "Please enter a valid email address."); valid = false; }
+        if (roles.length === 0) { setFieldError("vol-roles", "Please select at least one crew role."); valid = false; }
+        if (!isValidUrl(portfolio)) { setFieldError("vol-portfolio", "Please enter a full URL starting with https://"); valid = false; }
+        if (!experience || experience.length < 15) { setFieldError("vol-experience", "Please share a short note about your experience (at least 15 characters)."); valid = false; }
+
+        if (!valid) {
+          statusEl.textContent = "Please fix the highlighted fields above.";
+          statusEl.classList.add("is-error");
+          return;
+        }
+        statusEl.classList.remove("is-error");
+
+        const summary = [
+          "DNCR — Volunteer Crew Application",
+          "--------------------------------",
+          `Name: ${name}`,
+          `Email: ${email}`,
+          `Instagram: ${instagram || "—"}`,
+          `Location: ${location || "—"}`,
+          `Crew Roles: ${roles.join(", ")}`,
+          `Availability: ${availability || "—"}`,
+          `Portfolio Link: ${portfolio || "—"}`,
+          "",
+          "Experience & Why DNCR:",
+          experience,
+        ].join("\n");
+
+        handleSubmission(
+          "volunteer",
+          { name, email, instagram, location, roles, availability, portfolio, experience },
+          `[DNCR Volunteer] ${name} (${roles[0]})`,
+          summary,
+          statusEl
+        );
+      });
+
+      copySummaryBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(lastSummaryText);
+          copySummaryBtn.textContent = "Copied ✓";
+        } catch (_) {
+          copySummaryBtn.textContent = "Select & Copy Above";
+        }
+        setTimeout(() => {
+          copySummaryBtn.textContent = "Copy Summary";
+        }, 1800);
+      });
+
+      resetFormBtn.addEventListener("click", () => {
+        setRole(activeRole, { updateUrl: false });
+      });
+    })();
+  </script>
+</body>
+</html>

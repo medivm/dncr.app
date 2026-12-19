@@ -4,312 +4,48 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Da Nang Community Radio — Audiovisual Radio from Central Vietnam</title>
-  <meta name="description" content="Da Nang Community Radio (DNCR) — Audiovisual radio platform from central Vietnam. Watch the latest broadcast, DNCR On The Air." />
+  <meta name="description" content="Da Nang Community Radio (DNCR) — Independent audiovisual radio platform spotlighting DJs, live electronic acts, and conversations from central Vietnam. Watch live Sundays 14:00–18:00 ICT and explore the archive." />
+  <link rel="canonical" href="https://dncr.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Da Nang Community Radio" />
+  <meta property="og:title" content="Da Nang Community Radio — Audiovisual Radio from Central Vietnam" />
+  <meta property="og:description" content="Independent audiovisual radio platform spotlighting DJs, selectors, and live electronic sessions from central Vietnam. Live Sundays 14:00–18:00 ICT." />
+  <meta property="og:url" content="https://dncr.app/" />
+  <meta property="og:image" content="https://i.ytimg.com/vi/JRAvf25DlcE/hqdefault.jpg" />
+  <meta property="og:image:alt" content="Da Nang Community Radio broadcast preview" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Da Nang Community Radio — Audiovisual Radio from Central Vietnam" />
+  <meta name="twitter:description" content="Independent audiovisual radio platform spotlighting DJs, selectors, and live electronic sessions from central Vietnam." />
+  <meta name="twitter:image" content="https://i.ytimg.com/vi/JRAvf25DlcE/hqdefault.jpg" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
   <style>
-    :root {
-      --bg: #0e0e0d;
-      --surface: #161614;
-      --surface-hover: #1e1e1b;
-      --border: #2a2926;
-      --border-strong: #3d3b36;
-      --text: #f3f0e8;
-      --muted: #9c988e;
-      --accent: #e04f33;
-      --accent-soft: rgba(224, 79, 51, 0.14);
-      --glow-primary: 224, 79, 51;
-      --glow-secondary: 214, 152, 74;
-      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --display: "Unbounded", "Be Vietnam Pro", sans-serif;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    /* Tactile analog film grain overlay */
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 90;
-      opacity: 0.032;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-      color: inherit;
-      background: none;
-      border: none;
-      cursor: pointer;
-    }
-
-    /* Telemetry Signal Strip */
-    .telemetry-bar {
-      border-bottom: 1px solid var(--border);
-      background-color: #090908;
-      padding: 0.42rem 1.5rem;
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      transition: opacity 0.35s ease;
-    }
-
-    .telemetry-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .telemetry-group {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      flex-wrap: wrap;
-    }
-
-    .telemetry-sep {
-      opacity: 0.35;
-    }
-
-    .telemetry-clock {
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Signal VU Meter */
-    .vu-meter {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 11px;
-      padding-bottom: 1px;
-    }
-
-    .vu-bar {
-      width: 2px;
-      height: 3px;
-      background-color: var(--muted);
-      opacity: 0.45;
-      transition: background-color 0.25s ease, opacity 0.25s ease;
-    }
-
-    .vu-meter.is-live .vu-bar {
-      background-color: var(--accent);
-      opacity: 1;
-      animation: vu-bounce 0.9s ease-in-out infinite alternate;
-    }
-
-    .vu-meter.is-live .vu-bar:nth-child(2) { animation-delay: 0.18s; animation-duration: 0.72s; }
-    .vu-meter.is-live .vu-bar:nth-child(3) { animation-delay: 0.35s; animation-duration: 1.05s; }
-    .vu-meter.is-live .vu-bar:nth-child(4) { animation-delay: 0.12s; animation-duration: 0.82s; }
-    .vu-meter.is-live .vu-bar:nth-child(5) { animation-delay: 0.28s; animation-duration: 0.95s; }
-
-    @keyframes vu-bounce {
-      0% { height: 3px; }
-      50% { height: 10px; }
-      100% { height: 5px; }
-    }
-
-    /* Top Bar */
-    .site-header {
-      border-bottom: 1px solid var(--border);
-      padding: 0.95rem 1.5rem;
-      background-color: rgba(14, 14, 13, 0.86);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      transition: opacity 0.35s ease, border-color 0.35s ease;
-    }
-
-    .header-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      transition: max-width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-    }
-
-    .brand-logo {
-      height: 30px;
-      width: auto;
-      display: block;
-      object-fit: contain;
-      flex-shrink: 0;
-      transition: opacity 0.15s ease;
-    }
-
-    .brand:hover .brand-logo {
-      opacity: 0.85;
-    }
-
-    .brand-divider {
-      width: 1px;
-      height: 26px;
-      background-color: var(--border-strong);
-      flex-shrink: 0;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      gap: 0.05rem;
-    }
-
-    .brand-name {
-      font-family: var(--display);
-      font-size: 0.96rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-location {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .header-meta {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      flex-wrap: wrap;
-    }
-
-    .status-indicator {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem 0.72rem;
-      border: 1px solid var(--border);
-      background-color: var(--surface);
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .status-indicator.is-live {
-      border-color: var(--accent);
-      background-color: var(--accent-soft);
-      color: var(--text);
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--muted);
-      flex-shrink: 0;
-    }
-
-    .status-indicator.is-live .status-dot {
-      background-color: var(--accent);
-      animation: pulse 1.8s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
-    }
-
-    .channel-link {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
-      padding: 0.35rem 0.65rem;
-      border: 1px solid transparent;
-      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .channel-link:hover {
-      color: var(--text);
-      border-color: var(--border);
-      background-color: var(--surface);
-    }
-
-    /* Main Content */
-    .main-content {
-      max-width: 1120px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 2rem 1.5rem 4rem;
-      flex: 1;
-      transition: max-width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Broadcast Stage & Ambient Lighting */
+    /* Broadcast Stage & Above-the-Fold Framing */
     .broadcast-section {
       position: relative;
-      margin-bottom: 3.5rem;
+      margin-bottom: 2.25rem;
     }
 
     .player-stage-anchor {
       position: relative;
       width: 100%;
+      max-width: min(100%, calc((100vh - 245px) * 16 / 9));
+      margin: 0 auto;
       aspect-ratio: 16 / 9;
+      transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .ambient-stage {
       position: absolute;
-      inset: -38px -44px -26px;
+      inset: -32px -40px -22px;
       z-index: 0;
       pointer-events: none;
-      overflow: visible;
+      overflow: hidden;
       opacity: 0.85;
       transition: opacity 0.5s ease, inset 0.45s ease;
     }
@@ -367,16 +103,20 @@
       display: none;
     }
 
-    /* Docked Floating Mini-Player */
+    .mini-player-thumb {
+      display: none;
+    }
+
+    /* Docked Floating Mini-Player (Desktop compact card) */
     .player-shell.is-mini {
       position: fixed;
       right: 1.25rem;
       bottom: 1.25rem;
-      width: 340px;
+      width: 300px;
       height: auto;
-      z-index: 50;
+      z-index: 60;
       border-color: var(--border-strong);
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.78);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.82);
       background-color: var(--surface);
       display: flex;
       flex-direction: column;
@@ -387,11 +127,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      padding: 0.42rem 0.6rem;
+      padding: 0.38rem 0.55rem;
       border-bottom: 1px solid var(--border);
       background-color: #11110f;
       font-family: var(--mono);
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
@@ -408,12 +148,12 @@
     .mini-player-actions {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.32rem;
       flex-shrink: 0;
     }
 
     .mini-btn {
-      padding: 0.16rem 0.4rem;
+      padding: 0.16rem 0.42rem;
       border: 1px solid var(--border);
       color: var(--muted);
       font-size: 0.64rem;
@@ -461,29 +201,31 @@
     .broadcast-info {
       position: relative;
       z-index: 2;
-      margin-top: 1.4rem;
+      margin: 0.95rem auto 0;
+      max-width: min(100%, calc((100vh - 245px) * 16 / 9));
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 1.5rem;
+      gap: 1.25rem;
       flex-wrap: wrap;
+      transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .broadcast-copy {
-      flex: 1 1 540px;
+      flex: 1 1 420px;
       min-width: 0;
     }
 
     .broadcast-kicker {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
       font-family: var(--mono);
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.3rem;
     }
 
     .broadcast-kicker .live-tag {
@@ -493,74 +235,111 @@
 
     .broadcast-title {
       font-family: var(--display);
-      font-size: clamp(1.4rem, 2.7vw, 2.15rem);
+      font-size: clamp(1.22rem, 2.2vw, 1.82rem);
       font-weight: 700;
       letter-spacing: -0.025em;
-      line-height: 1.18;
+      line-height: 1.16;
       color: var(--text);
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.38rem;
       view-transition-name: stage-title;
     }
 
     .broadcast-desc {
       color: var(--muted);
-      font-size: 0.96rem;
-      max-width: 66ch;
-      line-height: 1.62;
+      font-size: 0.9rem;
+      max-width: 68ch;
+      line-height: 1.48;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .broadcast-actions {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.5rem;
       flex-wrap: wrap;
-      padding-top: 0.25rem;
+      padding-top: 0.2rem;
     }
 
-    .btn {
-      display: inline-flex;
+    /* Compact Next Live Banner */
+    .next-live-banner {
+      position: relative;
+      z-index: 2;
+      margin: 1rem auto 0;
+      max-width: min(100%, calc((100vh - 245px) * 16 / 9));
+      display: flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.54rem 0.9rem;
+      justify-content: space-between;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      padding: 0.62rem 0.95rem;
       border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
       background-color: var(--surface);
       font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+      transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .next-live-main {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .next-live-badge {
+      color: var(--accent);
+      font-weight: 700;
       text-transform: uppercase;
+      letter-spacing: 0.09em;
+      white-space: nowrap;
+    }
+
+    .next-live-text {
       color: var(--text);
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
-    .btn:hover {
-      background-color: var(--surface-hover);
-      border-color: var(--border-strong);
+    .next-live-guests {
+      color: var(--muted);
     }
 
-    .btn.is-active {
-      border-color: var(--text);
-      background-color: var(--surface-hover);
+    .next-live-link {
+      color: var(--muted);
+      text-transform: uppercase;
+      font-size: 0.66rem;
+      letter-spacing: 0.07em;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 1px;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
-    .btn-accent {
+    .next-live-link:hover {
+      color: var(--text);
       border-color: var(--accent);
-      background-color: var(--accent-soft);
     }
 
-    .btn-accent:hover {
-      background-color: rgba(224, 79, 51, 0.24);
+    /* Theater Mode — unstick header so it never overlaps player on scroll */
+    body.theater-mode .site-header {
+      position: relative;
+      top: auto;
+      opacity: 0.6;
     }
 
-    .kbd-hint {
-      opacity: 0.5;
-      font-size: 0.65rem;
+    body.theater-mode .site-header:hover,
+    body.theater-mode .telemetry-bar:hover {
+      opacity: 1;
     }
 
-    .hidden {
-      display: none !important;
+    body.theater-mode .telemetry-bar {
+      opacity: 0.55;
     }
 
-    /* Theater Mode */
     body.theater-mode .main-content,
     body.theater-mode .header-inner,
     body.theater-mode .telemetry-inner,
@@ -568,91 +347,36 @@
       max-width: 1460px;
     }
 
-    body.theater-mode .telemetry-bar,
-    body.theater-mode .site-header {
-      opacity: 0.55;
-    }
-
-    body.theater-mode .telemetry-bar:hover,
-    body.theater-mode .site-header:hover {
-      opacity: 1;
+    body.theater-mode .player-stage-anchor,
+    body.theater-mode .broadcast-info,
+    body.theater-mode .next-live-banner {
+      max-width: 100%;
     }
 
     body.theater-mode .ambient-stage {
-      inset: -56px -64px -38px;
+      inset: -44px -48px -32px;
       opacity: 1;
     }
 
-    body.theater-mode .archive-section {
-      opacity: 0.45;
-      transition: opacity 0.3s ease;
+    body.theater-mode .broadcast-desc {
+      -webkit-line-clamp: unset;
     }
 
-    body.theater-mode .archive-section:hover {
-      opacity: 1;
-    }
-
-    /* Archive Filmstrip Section */
+    /* Recent Transmissions Filmstrip */
     .archive-section {
       border-top: 1px solid var(--border);
       padding-top: 2rem;
+      margin-bottom: 3rem;
       position: relative;
       z-index: 2;
     }
 
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-      flex-wrap: wrap;
-    }
-
-    .section-header-left {
-      display: flex;
-      align-items: baseline;
-      gap: 0.85rem;
-      flex-wrap: wrap;
-    }
-
-    .section-header-right {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-    }
-
-    .section-title {
-      font-family: var(--display);
-      font-size: 0.92rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text);
-    }
-
-    .section-hint {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
-      opacity: 0.72;
-    }
-
-    .section-note {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
     .reel-toggle {
-      padding: 0.32rem 0.68rem;
+      padding: 0.3rem 0.64rem;
       border: 1px solid var(--border);
       background-color: var(--surface);
       font-family: var(--mono);
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--muted);
@@ -667,7 +391,9 @@
 
     .filmstrip-viewport {
       position: relative;
-      overflow: hidden;
+      overflow: clip;
+      contain: layout paint;
+      overscroll-behavior-x: contain;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
       background-color: #0b0b0a;
@@ -682,7 +408,6 @@
       cursor: grabbing;
     }
 
-    /* Subtle filmstrip sprocket rails */
     .filmstrip-viewport::before,
     .filmstrip-viewport::after {
       content: "";
@@ -701,20 +426,15 @@
       z-index: 3;
     }
 
-    .filmstrip-viewport::before {
-      top: 4px;
-    }
-
-    .filmstrip-viewport::after {
-      bottom: 4px;
-    }
+    .filmstrip-viewport::before { top: 4px; }
+    .filmstrip-viewport::after { bottom: 4px; }
 
     .filmstrip-fade-left,
     .filmstrip-fade-right {
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 60px;
+      width: 56px;
       pointer-events: none;
       z-index: 2;
     }
@@ -731,7 +451,7 @@
 
     .filmstrip-track {
       display: flex;
-      gap: 1.15rem;
+      gap: 1.1rem;
       width: max-content;
       padding: 0.35rem 0;
       will-change: transform;
@@ -743,8 +463,8 @@
     }
 
     .archive-card {
-      flex: 0 0 284px;
-      width: 284px;
+      flex: 0 0 278px;
+      width: 278px;
       display: flex;
       flex-direction: column;
       text-align: left;
@@ -820,23 +540,23 @@
     }
 
     .archive-body {
-      padding: 0.9rem;
+      padding: 0.85rem;
       display: flex;
       flex-direction: column;
-      gap: 0.38rem;
+      gap: 0.35rem;
       flex: 1;
     }
 
     .archive-date {
       font-family: var(--mono);
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--muted);
     }
 
     .archive-card-title {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       line-height: 1.35;
       color: var(--text);
@@ -847,7 +567,7 @@
     }
 
     .archive-card-desc {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       line-height: 1.45;
       color: var(--muted);
       display: -webkit-box;
@@ -866,103 +586,520 @@
       font-size: 0.9rem;
     }
 
-    /* Footer */
-    .site-footer {
+    /* Upcoming Broadcast Schedule */
+    .schedule-section {
       border-top: 1px solid var(--border);
-      padding: 1.25rem 1.5rem;
-      margin-top: auto;
-      position: relative;
-      z-index: 2;
+      padding-top: 2rem;
+      margin-bottom: 3rem;
+      scroll-margin-top: 76px;
     }
 
-    .footer-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
+    .tz-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      background-color: #0b0b0a;
+    }
+
+    .tz-btn {
+      padding: 0.32rem 0.68rem;
       font-family: var(--mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.05em;
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--muted);
-      transition: max-width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .footer-inner a:hover {
+    .tz-btn.is-active {
+      background-color: var(--surface-hover);
       color: var(--text);
     }
 
-    /* View Transitions */
-    ::view-transition-old(stage-player),
-    ::view-transition-new(stage-player),
-    ::view-transition-old(stage-title),
-    ::view-transition-new(stage-title) {
-      animation-duration: 0.32s;
-      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    .tz-btn + .tz-btn {
+      border-left: 1px solid var(--border);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .schedule-day-card {
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .schedule-day-header {
+      padding: 0.9rem 1.05rem;
+      border-bottom: 1px solid var(--border);
+      background-color: #11110f;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .schedule-day-date {
+      font-family: var(--display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .schedule-day-meta {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .schedule-slots {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .schedule-slot {
+      display: grid;
+      grid-template-columns: 126px minmax(0, 1fr) auto;
+      gap: 0.75rem;
+      align-items: center;
+      padding: 0.78rem 1.05rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .schedule-slot:last-child {
+      border-bottom: none;
+    }
+
+    .slot-time {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .slot-guest-wrap {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.14rem;
+    }
+
+    .slot-guest {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .slot-ig {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      width: fit-content;
+      transition: color 0.15s ease;
+    }
+
+    .slot-ig:hover {
+      color: var(--accent);
+    }
+
+    .slot-type {
+      padding: 0.2rem 0.48rem;
+      border: 1px solid var(--border);
+      background-color: #0e0e0d;
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .slot-type.is-live {
+      border-color: rgba(224, 79, 51, 0.55);
+      color: var(--text);
+      background-color: var(--accent-soft);
+    }
+
+    .slot-type.is-interview {
+      border-color: rgba(214, 152, 74, 0.45);
+      color: #e6c697;
+    }
+
+    .schedule-open-callout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      padding: 1.1rem 1.2rem;
+      border: 1px dashed var(--border-strong);
+      background-color: rgba(22, 22, 20, 0.65);
+    }
+
+    .open-callout-copy {
+      flex: 1 1 380px;
+      min-width: 0;
+    }
+
+    .open-callout-title {
+      font-family: var(--display);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.28rem;
+    }
+
+    .open-callout-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .open-date-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+    }
+
+    .open-date-pill {
+      padding: 0.18rem 0.48rem;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    /* Searchable Full Archive Grid */
+    .full-archive-section {
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+      margin-bottom: 3rem;
+      scroll-margin-top: 76px;
+    }
+
+    .archive-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.15rem;
+    }
+
+    .archive-search-wrap {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 420px;
+    }
+
+    .archive-search {
+      width: 100%;
+      padding: 0.56rem 2.2rem 0.56rem 0.85rem;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .archive-search::placeholder {
+      color: var(--muted);
+      opacity: 0.78;
+    }
+
+    .archive-search:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #191916;
+    }
+
+    .archive-search-clear {
+      position: absolute;
+      right: 0.45rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .archive-search-clear:hover {
+      color: var(--text);
+    }
+
+    .filter-chips {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      padding: 0.38rem 0.72rem;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .filter-chip:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background-color: var(--surface-hover);
+    }
+
+    .filter-chip.is-active {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .archive-grid-card {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.2s ease;
+    }
+
+    .archive-grid-card:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .archive-grid-card.is-active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(224, 79, 51, 0.25);
+    }
+
+    .archive-grid-card .archive-thumb {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .archive-grid-card:hover .archive-thumb img {
+      transform: scale(1.04);
+    }
+
+    .archive-grid-card.is-active .archive-playing-badge {
+      display: inline-block;
+    }
+
+    .archive-cat-badge {
+      position: absolute;
+      bottom: 0.45rem;
+      left: 0.45rem;
+      padding: 0.15rem 0.42rem;
+      background-color: rgba(14, 14, 13, 0.86);
+      border: 1px solid rgba(243, 240, 232, 0.16);
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* About & Community Hub */
+    .about-section {
+      border-top: 1px solid var(--border);
+      padding-top: 2.25rem;
+      scroll-margin-top: 76px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+
+    .about-card,
+    .community-card {
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .about-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .about-heading {
+      font-family: var(--display);
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--text);
+    }
+
+    .about-copy {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      max-width: 60ch;
+    }
+
+    .about-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: auto;
+      padding-top: 0.35rem;
+    }
+
+    .community-card {
+      background:
+        linear-gradient(155deg, rgba(224, 79, 51, 0.09), transparent 55%),
+        var(--surface);
+      border-color: var(--border-strong);
+    }
+
+    .community-ctas {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: auto;
+      padding-top: 0.35rem;
+    }
+
+    .community-ctas .btn {
+      justify-content: space-between;
+      padding: 0.72rem 0.95rem;
+    }
+
+    @media (max-width: 960px) {
+      .schedule-grid {
+        grid-template-columns: 1fr;
       }
 
-      .ambient-wash,
-      .status-indicator.is-live .status-dot,
-      .vu-meter.is-live .vu-bar {
-        animation: none;
+      .archive-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .player-stage-anchor,
+      .broadcast-info,
+      .next-live-banner {
+        max-width: 100%;
       }
     }
 
     @media (max-width: 680px) {
+      /* Mobile compact docked bottom mini-player bar (56px height) */
       .player-shell.is-mini {
-        right: 0.75rem;
-        bottom: 0.75rem;
-        width: min(300px, calc(100vw - 1.5rem));
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 58px;
+        flex-direction: row;
+        align-items: center;
+        padding: 0 0.7rem;
+        gap: 0.6rem;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        border-top: 1px solid var(--accent);
+        background-color: #11110f;
       }
 
-      .telemetry-coords {
-        display: none;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .main-content {
-        padding: 1.25rem 1rem 3rem;
+      .player-shell.is-mini iframe {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
       }
 
-      .site-header,
-      .telemetry-bar {
-        padding-left: 1rem;
-        padding-right: 1rem;
+      .player-shell.is-mini .mini-player-thumb {
+        display: block;
+        width: 64px;
+        height: 36px;
+        object-fit: cover;
+        border: 1px solid var(--border);
+        flex-shrink: 0;
       }
 
-      .brand {
-        gap: 0.65rem;
-      }
-
-      .brand-logo {
-        height: 24px;
-      }
-
-      .brand-divider {
-        height: 20px;
+      .player-shell.is-mini .mini-player-bar {
+        display: flex;
+        flex: 1;
+        min-width: 0;
+        padding: 0;
+        border-bottom: none;
+        background: transparent;
       }
 
       .archive-card {
-        flex: 0 0 244px;
-        width: 244px;
+        flex: 0 0 238px;
+        width: 238px;
       }
 
       .filmstrip-fade-left,
       .filmstrip-fade-right {
-        width: 28px;
+        width: 24px;
       }
 
       .kbd-hint,
       .section-hint {
         display: none;
+      }
+
+      .schedule-slot {
+        grid-template-columns: 1fr auto;
+        gap: 0.35rem 0.65rem;
+      }
+
+      .slot-time {
+        grid-column: 1 / -1;
+        font-size: 0.68rem;
+        color: var(--accent);
+      }
+
+      .archive-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .broadcast-desc {
+        -webkit-line-clamp: 3;
       }
     }
   </style>
@@ -974,11 +1111,11 @@
         <span class="telemetry-coords">16.0544° N · 108.2022° E</span>
         <span class="telemetry-sep telemetry-coords" aria-hidden="true">/</span>
         <span>DA NANG <strong id="danang-clock" class="telemetry-clock">--:--:--</strong> ICT</span>
-        <span class="telemetry-sep" aria-hidden="true">/</span>
-        <span id="danang-weather">CENTRAL VIETNAM</span>
+        <span class="telemetry-sep telemetry-weather-wrap" aria-hidden="true">/</span>
+        <span id="danang-weather" class="telemetry-weather-wrap">CENTRAL VIETNAM</span>
       </div>
-      <div class="telemetry-group">
-        <span id="telemetry-signal">SIGNAL STANDBY</span>
+      <div class="telemetry-group telemetry-status-group">
+        <span id="telemetry-signal">ARCHIVE REEL</span>
         <span id="vu-meter" class="vu-meter" aria-hidden="true">
           <span class="vu-bar"></span>
           <span class="vu-bar"></span>
@@ -1007,10 +1144,18 @@
         </span>
       </a>
 
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <a class="nav-link is-active" href="/">On Air</a>
+        <a class="nav-link" href="#schedule">Schedule</a>
+        <a class="nav-link" href="#archive-grid">Archive</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link nav-link-accent" href="/get-involved">Get Involved</a>
+      </nav>
+
       <div class="header-meta">
         <div id="status-indicator" class="status-indicator" aria-live="polite">
           <span class="status-dot" aria-hidden="true"></span>
-          <span id="status-label">Checking Signal</span>
+          <span id="status-label">Off Air · Archive</span>
         </div>
         <a
           class="channel-link"
@@ -1020,9 +1165,26 @@
         >
           YouTube ↗
         </a>
+        <button
+          id="mobile-menu-btn"
+          class="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+        >≡</button>
       </div>
     </div>
   </header>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation">
+    <a class="mobile-nav-link" href="/"><span>On Air</span><span>→</span></a>
+    <a class="mobile-nav-link" href="#schedule"><span>Upcoming Schedule</span><span>→</span></a>
+    <a class="mobile-nav-link" href="#archive-grid"><span>Full Archive</span><span>→</span></a>
+    <a class="mobile-nav-link" href="#about"><span>About DNCR</span><span>→</span></a>
+    <a class="mobile-nav-link is-accent" href="/get-involved"><span>Get Involved</span><span>→</span></a>
+    <a class="mobile-nav-link" href="https://www.youtube.com/@DaNangCommunityRadio" target="_blank" rel="noopener noreferrer"><span>YouTube Channel</span><span>↗</span></a>
+  </nav>
 
   <main class="main-content">
     <section class="broadcast-section" aria-label="Broadcast Player">
@@ -1031,7 +1193,7 @@
           <img
             id="ambient-thumb"
             class="ambient-thumb"
-            src="https://i.ytimg.com/vi/75LBuMC3vFA/hqdefault.jpg"
+            src="https://i.ytimg.com/vi/JRAvf25DlcE/hqdefault.jpg"
             alt=""
           />
           <div class="ambient-wash"></div>
@@ -1043,16 +1205,22 @@
         </div>
 
         <div id="player-shell" class="player-shell">
+          <img
+            id="mini-player-thumb"
+            class="mini-player-thumb"
+            src="https://i.ytimg.com/vi/JRAvf25DlcE/hqdefault.jpg"
+            alt=""
+          />
           <div class="mini-player-bar">
-            <span id="mini-player-title" class="mini-player-title">DNCR On The Air</span>
+            <span id="mini-player-title" class="mini-player-title">Sirin | DNCR x 555cafe</span>
             <div class="mini-player-actions">
-              <button id="mini-expand-btn" class="mini-btn" type="button" title="Return to main stage">Expand ↑</button>
-              <button id="mini-close-btn" class="mini-btn" type="button" title="Dismiss mini-player">×</button>
+              <button id="mini-expand-btn" class="mini-btn" type="button" title="Return to main stage" aria-label="Return to main stage">Expand ↑</button>
+              <button id="mini-close-btn" class="mini-btn" type="button" title="Dismiss mini-player" aria-label="Dismiss mini-player">×</button>
             </div>
           </div>
           <iframe
             id="player-frame"
-            src="https://www.youtube-nocookie.com/embed/75LBuMC3vFA?rel=0&modestbranding=1"
+            src="https://www.youtube-nocookie.com/embed/JRAvf25DlcE?rel=0&modestbranding=1"
             title="Da Nang Community Radio Broadcast"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen
@@ -1064,9 +1232,9 @@
         <div class="broadcast-copy">
           <div class="broadcast-kicker">
             <span id="broadcast-mode">Latest Transmission</span>
-            <span id="broadcast-date"></span>
+            <span id="broadcast-date">Dec 6, 2026</span>
           </div>
-          <h1 id="broadcast-title" class="broadcast-title">DNCR On The Air</h1>
+          <h1 id="broadcast-title" class="broadcast-title">Sirin | DNCR x 555cafe</h1>
           <p id="broadcast-desc" class="broadcast-desc">
             Latest transmission from Da Nang Community Radio — an independent audiovisual radio platform spotlighting DJs, selectors, and live electronic sessions from central Vietnam.
           </p>
@@ -1085,13 +1253,22 @@
           <a
             id="watch-youtube-link"
             class="btn"
-            href="https://www.youtube.com/watch?v=75LBuMC3vFA"
+            href="https://www.youtube.com/watch?v=JRAvf25DlcE"
             target="_blank"
             rel="noopener noreferrer"
           >
             YouTube ↗
           </a>
         </div>
+      </div>
+
+      <div id="next-live-banner" class="next-live-banner" aria-label="Next live broadcast">
+        <div class="next-live-main">
+          <span class="next-live-badge">● Next Live</span>
+          <span id="next-live-when" class="next-live-text">Sun, Dec 20 · 14:00–17:30 ICT</span>
+          <span id="next-live-guests" class="next-live-guests">HUES Interview, Cinergy, Monikat &amp; Little Dinosaur</span>
+        </div>
+        <a class="next-live-link" href="#schedule">Full Schedule ↓</a>
       </div>
     </section>
 
@@ -1102,16 +1279,131 @@
           <span class="section-hint">Drag to scrub · ← / → to step</span>
         </div>
         <div class="section-header-right">
-          <span id="archive-note" class="section-note">Loading archive…</span>
-          <button id="reel-toggle" class="reel-toggle hidden" type="button" aria-pressed="false">
+          <span id="archive-note" class="section-note">14 recent sessions</span>
+          <button id="reel-toggle" class="reel-toggle" type="button" aria-pressed="false">
             Pause Reel
           </button>
         </div>
       </div>
       <div id="filmstrip-viewport" class="filmstrip-viewport">
         <div class="filmstrip-fade-left" aria-hidden="true"></div>
-        <div id="filmstrip-track" class="filmstrip-track is-static"></div>
+        <div id="filmstrip-track" class="filmstrip-track"></div>
         <div class="filmstrip-fade-right" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="schedule" class="schedule-section" aria-labelledby="schedule-heading">
+      <div class="section-header">
+        <div class="section-header-left">
+          <h2 id="schedule-heading" class="section-title">Upcoming Broadcast Schedule</h2>
+          <span class="section-hint">Sundays · Live on YouTube</span>
+        </div>
+        <div class="section-header-right">
+          <div class="tz-toggle" role="group" aria-label="Schedule timezone">
+            <button id="tz-ict-btn" class="tz-btn is-active" type="button" aria-pressed="true">ICT (Da Nang)</button>
+            <button id="tz-local-btn" class="tz-btn" type="button" aria-pressed="false">My Local Time</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="schedule-grid" class="schedule-grid"></div>
+
+      <div class="schedule-open-callout">
+        <div class="open-callout-copy">
+          <h3 class="open-callout-title">Open Sunday Slots — Jan &amp; Feb 2027</h3>
+          <p class="open-callout-desc">
+            Broadcast windows (14:00–18:00 ICT) are open for visiting DJs, live electronic acts, local selectors, and community collectives.
+          </p>
+          <div class="open-date-pills" aria-label="Open Sunday dates">
+            <span class="open-date-pill">Sun Jan 3</span>
+            <span class="open-date-pill">Sun Jan 10</span>
+            <span class="open-date-pill">Sun Jan 17</span>
+            <span class="open-date-pill">Sun Jan 24</span>
+            <span class="open-date-pill">Sun Jan 31</span>
+            <span class="open-date-pill">Sun Feb 7</span>
+            <span class="open-date-pill">Sun Feb 14</span>
+            <span class="open-date-pill">Sun Feb 21</span>
+            <span class="open-date-pill">Sun Feb 28</span>
+          </div>
+        </div>
+        <a class="btn btn-accent" href="/get-involved?role=host">Pitch a Show →</a>
+      </div>
+    </section>
+
+    <section id="archive-grid" class="full-archive-section" aria-labelledby="full-archive-heading">
+      <div class="section-header">
+        <div class="section-header-left">
+          <h2 id="full-archive-heading" class="section-title">Full Archive</h2>
+          <span id="archive-grid-count" class="section-note">14 sessions</span>
+        </div>
+      </div>
+
+      <div class="archive-controls">
+        <div class="archive-search-wrap">
+          <label for="archive-search" class="sr-only">Search archive sessions</label>
+          <input
+            id="archive-search"
+            class="archive-search"
+            type="search"
+            placeholder="Search DJs, festivals, episodes…"
+            autocomplete="off"
+          />
+          <button id="archive-search-clear" class="archive-search-clear hidden" type="button" aria-label="Clear search">×</button>
+        </div>
+
+        <div class="filter-chips" role="group" aria-label="Filter archive by category">
+          <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-chip" type="button" data-filter="dj" aria-pressed="false">DJ Sets</button>
+          <button class="filter-chip" type="button" data-filter="interview" aria-pressed="false">Interviews &amp; Talks</button>
+          <button class="filter-chip" type="button" data-filter="collab" aria-pressed="false">Collaborations</button>
+        </div>
+      </div>
+
+      <div id="archive-grid-list" class="archive-grid"></div>
+    </section>
+
+    <section id="about" class="about-section" aria-labelledby="about-heading">
+      <div class="section-header">
+        <div class="section-header-left">
+          <h2 id="about-heading" class="section-title">About &amp; Community</h2>
+          <span class="section-hint">Da Nang · Central Vietnam</span>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <span class="about-eyebrow">Independent Audiovisual Radio</span>
+          <h3 class="about-heading">Broadcasting underground sound &amp; culture from Da Nang.</h3>
+          <p class="about-copy">
+            Da Nang Community Radio (DNCR) is an independent, community-driven livestream and archive platform documenting DJs, live electronic performers, selectors, and creative voices across central Vietnam and visiting artists from around the world.
+          </p>
+          <p class="about-copy">
+            We broadcast live sessions, interviews, and festival collaborations from studios, cafés, and riversides — preserving each transmission in the open archive.
+          </p>
+          <div class="about-links">
+            <a class="btn" href="https://www.youtube.com/@DaNangCommunityRadio" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+            <a class="btn" href="https://www.instagram.com/danangcommunityradio/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            <a class="btn" href="mailto:hello@dncr.app">hello@dncr.app</a>
+          </div>
+        </div>
+
+        <div class="community-card">
+          <span class="about-eyebrow">Get Involved</span>
+          <h3 class="about-heading">Build the broadcast with us.</h3>
+          <p class="about-copy">
+            Passing through Da Nang with a record bag or live rig? Or want to help run audio, cameras, visuals, lighting, or editorial behind the scenes? Both tracks are open for 2027.
+          </p>
+          <div class="community-ctas">
+            <a class="btn btn-accent" href="/get-involved?role=host">
+              <span>Host a Show / DJ Set</span>
+              <span>→</span>
+            </a>
+            <a class="btn" href="/get-involved?role=volunteer">
+              <span>Volunteer with DNCR</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -1119,27 +1411,207 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <span>DA NANG COMMUNITY RADIO — AUDIOVISUAL RADIO FROM CENTRAL VIETNAM</span>
-      <a href="https://www.youtube.com/@DaNangCommunityRadio" target="_blank" rel="noopener noreferrer">
-        @DaNangCommunityRadio
-      </a>
+      <div class="footer-links">
+        <a href="#schedule">Schedule</a>
+        <a href="#archive-grid">Archive</a>
+        <a href="/get-involved">Get Involved</a>
+        <a href="mailto:hello@dncr.app">hello@dncr.app</a>
+        <a href="https://www.youtube.com/@DaNangCommunityRadio" target="_blank" rel="noopener noreferrer">@DaNangCommunityRadio</a>
+      </div>
     </div>
   </footer>
 
+  <script src="/telemetry.js"></script>
   <script>
     (function () {
+      const DEFAULT_DESC =
+        "Latest transmission from Da Nang Community Radio — an independent audiovisual radio platform spotlighting DJs, selectors, and live electronic sessions from central Vietnam.";
+
+      // Curated seed list synced from DNCR YouTube RSS so first paint & local preview have zero flicker
+      const SEED_ARCHIVE = [
+        {
+          videoId: "JRAvf25DlcE",
+          title: "Sirin | DNCR x 555cafe",
+          published: "2026-12-06T00:00:00+00:00",
+          description: "Sirin live from 555cafe in Da Nang — a collaborative audiovisual session with Da Nang Community Radio.",
+        },
+        {
+          videoId: "Aui7qQ9GBPQ",
+          title: "JDub - DNCR x Danang Summer Fest 2026",
+          published: "2026-11-29T00:00:00+00:00",
+          description: "JDub recorded during DNCR x Danang Summer Fest 2026 in central Vietnam.",
+        },
+        {
+          videoId: "XBINmhtpCCs",
+          title: "DNCR On The Air | Arra Azura, ANNSOLO, Misha",
+          published: "2026-11-22T00:00:00+00:00",
+          description: "DNCR On The Air broadcast featuring Arra Azura, ANNSOLO, and Misha.",
+        },
+        {
+          videoId: "EF5NhxFXDps",
+          title: "DNCR On The Air | Outlandish, Shanked Douc Records, Tristan Monsod, Sacré, Simon Felix, Fedaia",
+          published: "2026-11-15T00:00:00+00:00",
+          description: "Extended broadcast spotlighting Outlandish, Shanked Douc Records, Tristan Monsod, Sacré, Simon Felix, and Fedaia.",
+        },
+        {
+          videoId: "75LBuMC3vFA",
+          title: "DNCR On The Air | Red Ruby Bali (XJANE & Arien Cathrine Interview + Mini-Mixes)",
+          published: "2026-11-08T00:00:00+00:00",
+          description: "Red Ruby Bali joins DNCR On The Air with XJANE and Arien Cathrine for an interview and mini-mixes.",
+        },
+        {
+          videoId: "Fu4K2h1nSPY",
+          title: "Da Nang Community Radio Live Stream",
+          published: "2026-10-26T00:00:00+00:00",
+          description: "Full archived live stream transmission from Da Nang Community Radio.",
+        },
+        {
+          videoId: "1j5wqm3JgVw",
+          title: "GRASSROOTS RISING EPISODE TWO",
+          published: "2026-08-10T00:00:00+00:00",
+          description: "Episode Two of Grassroots Rising — conversations and music with central Vietnam's independent scene.",
+        },
+        {
+          videoId: "NtIFjRvoHbQ",
+          title: "GRASSROOTS RISING EPISODE ONE",
+          published: "2026-08-03T00:00:00+00:00",
+          description: "Episode One of Grassroots Rising — spotlighting emerging voices in Da Nang.",
+        },
+        {
+          videoId: "CJqA6N-CYL0",
+          title: "Manuel Orkestar | DNCR x Maiwai Festival",
+          published: "2026-06-11T00:00:00+00:00",
+          description: "Manuel Orkestar captured live for DNCR x Maiwai Festival.",
+        },
+        {
+          videoId: "01UTjtH2FK8",
+          title: "JimmyJaze (PXYCHO UNKLE) | ĐNCR x Surf & Turf",
+          published: "2026-06-05T00:00:00+00:00",
+          description: "JimmyJaze (PXYCHO UNKLE) recorded for DNCR x Surf & Turf.",
+        },
+        {
+          videoId: "8P5G6S-fmPM",
+          title: "MO/SS (Shaun Moses & FILM) Live | DNCR x Secret Guests | Live P/A, Techno, House, IDM, Breakbeat",
+          published: "2026-05-28T00:00:00+00:00",
+          description: "MO/SS (Shaun Moses & FILM) live P/A session featuring techno, house, IDM, and breakbeat.",
+        },
+        {
+          videoId: "krCiGmo9gqc",
+          title: "Atrox | DNCR x Femme Commune | House, Deep House, Tech House",
+          published: "2026-05-13T00:00:00+00:00",
+          description: "Atrox brings house, deep house, and tech house to DNCR x Femme Commune.",
+        },
+        {
+          videoId: "PIVAiaKRgW0",
+          title: "Linhtonik on the Hội An Ancient Riverside | DNCR | House, Deep House",
+          published: "2026-05-11T00:00:00+00:00",
+          description: "Linhtonik performs house and deep house along the Hội An Ancient Riverside.",
+        },
+        {
+          videoId: "YEnBM3DtU_M",
+          title: "Jungle Lily - LIVE | DNCR x Maiwai Festival",
+          published: "2026-05-08T00:00:00+00:00",
+          description: "Jungle Lily live set recorded at DNCR x Maiwai Festival.",
+        },
+      ];
+
+      // Upcoming Broadcast Schedule pulled from Google Sheets ("DNCR Livestream Schedule")
+      // Spreadsheet ID: 1V38Kd0jC76DLNnp_a2QD0WDamfWpRmdtQ7Tr4fW5un8 (Dec 2026, Jan 2027, Feb 2027)
+      const BROADCAST_SCHEDULE = [
+        {
+          id: "2026-12-20",
+          startIso: "2026-12-20T14:00:00+07:00",
+          endIso: "2026-12-20T17:30:00+07:00",
+          summaryGuests: "HUES Interview, Cinergy, Monikat & Little Dinosaur",
+          slots: [
+            {
+              startIso: "2026-12-20T14:00:00+07:00",
+              endIso: "2026-12-20T14:30:00+07:00",
+              guest: "HUES Interview",
+              type: "Interview",
+              instagram: "https://www.instagram.com/hues_thecolorsofsound/",
+              handle: "@hues_thecolorsofsound",
+            },
+            {
+              startIso: "2026-12-20T14:30:00+07:00",
+              endIso: "2026-12-20T15:30:00+07:00",
+              guest: "Cinergy",
+              type: "DJ Set",
+              instagram: "https://www.instagram.com/djcinergy/",
+              handle: "@djcinergy",
+            },
+            {
+              startIso: "2026-12-20T15:30:00+07:00",
+              endIso: "2026-12-20T16:30:00+07:00",
+              guest: "Monikat",
+              type: "DJ Set",
+              instagram: "https://www.instagram.com/monikatmusic/",
+              handle: "@monikatmusic",
+            },
+            {
+              startIso: "2026-12-20T16:30:00+07:00",
+              endIso: "2026-12-20T17:30:00+07:00",
+              guest: "Little Dinosaur",
+              type: "DJ Set",
+              instagram: "https://www.instagram.com/littledinosaur/",
+              handle: "@littledinosaur",
+            },
+          ],
+        },
+        {
+          id: "2026-12-27",
+          startIso: "2026-12-27T14:00:00+07:00",
+          endIso: "2026-12-27T16:30:00+07:00",
+          summaryGuests: "Rico Cassaza, Enea & Tashi",
+          slots: [
+            {
+              startIso: "2026-12-27T14:00:00+07:00",
+              endIso: "2026-12-27T14:30:00+07:00",
+              guest: "Rico Cassaza, Tashi & Enea",
+              type: "Interview",
+              instagram: null,
+              handle: null,
+            },
+            {
+              startIso: "2026-12-27T14:30:00+07:00",
+              endIso: "2026-12-27T15:00:00+07:00",
+              guest: "Rico Cassaza",
+              type: "Live",
+              instagram: "https://www.instagram.com/ricocasazza_music/",
+              handle: "@ricocasazza_music",
+            },
+            {
+              startIso: "2026-12-27T15:00:00+07:00",
+              endIso: "2026-12-27T15:30:00+07:00",
+              guest: "Enea",
+              type: "Live",
+              instagram: "https://www.instagram.com/enealefons.ofcl/",
+              handle: "@enealefons.ofcl",
+            },
+            {
+              startIso: "2026-12-27T15:30:00+07:00",
+              endIso: "2026-12-27T16:30:00+07:00",
+              guest: "Tashi",
+              type: "DJ Set",
+              instagram: "https://www.instagram.com/tashi_irl/",
+              handle: "@tashi_irl",
+            },
+          ],
+        },
+      ];
+
       const FALLBACK = {
         live: false,
-        videoId: "75LBuMC3vFA",
-        title: "DNCR On The Air",
-        published: null,
-        description:
-          "Latest transmission from Da Nang Community Radio — an independent audiovisual radio platform spotlighting DJs, selectors, and live electronic sessions from central Vietnam.",
-        archive: [],
+        videoId: SEED_ARCHIVE[0].videoId,
+        title: SEED_ARCHIVE[0].title,
+        published: SEED_ARCHIVE[0].published,
+        description: SEED_ARCHIVE[0].description,
+        archive: SEED_ARCHIVE,
       };
 
       const ENDPOINTS = ["/api/status", "/status"];
       const POLL_INTERVAL_MS = 60000;
-      const MAX_FILMSTRIP_ITEMS = 10;
+      const MAX_FILMSTRIP_ITEMS = 12;
       const STUDIO_PALETTES = [
         ["224, 79, 51", "214, 152, 74"],
         ["208, 92, 62", "72, 148, 156"],
@@ -1149,8 +1621,6 @@
       ];
 
       const el = {
-        danangClock: document.getElementById("danang-clock"),
-        danangWeather: document.getElementById("danang-weather"),
         telemetrySignal: document.getElementById("telemetry-signal"),
         vuMeter: document.getElementById("vu-meter"),
         statusIndicator: document.getElementById("status-indicator"),
@@ -1159,6 +1629,7 @@
         ambientThumb: document.getElementById("ambient-thumb"),
         playerShell: document.getElementById("player-shell"),
         playerFrame: document.getElementById("player-frame"),
+        miniPlayerThumb: document.getElementById("mini-player-thumb"),
         miniPlayerTitle: document.getElementById("mini-player-title"),
         miniExpandBtn: document.getElementById("mini-expand-btn"),
         miniCloseBtn: document.getElementById("mini-close-btn"),
@@ -1171,23 +1642,35 @@
         returnLiveBtn: document.getElementById("return-live-btn"),
         theaterBtn: document.getElementById("theater-btn"),
         shareBtn: document.getElementById("share-btn"),
+        nextLiveWhen: document.getElementById("next-live-when"),
+        nextLiveGuests: document.getElementById("next-live-guests"),
         archiveNote: document.getElementById("archive-note"),
         reelToggle: document.getElementById("reel-toggle"),
         filmstripViewport: document.getElementById("filmstrip-viewport"),
         filmstripTrack: document.getElementById("filmstrip-track"),
+        tzIctBtn: document.getElementById("tz-ict-btn"),
+        tzLocalBtn: document.getElementById("tz-local-btn"),
+        scheduleGrid: document.getElementById("schedule-grid"),
+        archiveSearch: document.getElementById("archive-search"),
+        archiveSearchClear: document.getElementById("archive-search-clear"),
+        archiveGridCount: document.getElementById("archive-grid-count"),
+        archiveGridList: document.getElementById("archive-grid-list"),
+        filterChips: Array.from(document.querySelectorAll(".filter-chip")),
       };
 
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       let latestStatus = FALLBACK;
-      let archiveItems = [];
+      let archiveItems = SEED_ARCHIVE.slice();
       let activeVideoId = FALLBACK.videoId;
       let userSelectedArchive = false;
       let lastArchiveKey = null;
       let isTheaterMode = false;
       let miniDismissed = false;
       let stageOutOfView = false;
+      let useLocalTz = false;
+      let activeFilter = "all";
+      let searchQuery = "";
 
-      // Read deep link (?v=VIDEO_ID) if provided
       const initialDeepLinkId = (() => {
         const v = new URLSearchParams(window.location.search).get("v");
         return v && /^[a-zA-Z0-9_-]{11}$/.test(v) ? v : null;
@@ -1198,49 +1681,7 @@
         activeVideoId = initialDeepLinkId;
       }
 
-      // 1. Da Nang Live Telemetry (Clock + Weather)
-      const ictFormatter = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Asia/Ho_Chi_Minh",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false,
-      });
-
-      function tickClock() {
-        el.danangClock.textContent = ictFormatter.format(new Date());
-      }
-      tickClock();
-      setInterval(tickClock, 1000);
-
-      function weatherLabel(code) {
-        if (code === 0) return "CLEAR";
-        if (code <= 3) return "PARTLY CLOUDY";
-        if (code <= 48) return "MIST";
-        if (code <= 67) return "RAIN";
-        if (code <= 82) return "SHOWERS";
-        if (code >= 95) return "STORM";
-        return "COASTAL";
-      }
-
-      async function fetchDaNangWeather() {
-        try {
-          const res = await fetch(
-            "https://api.open-meteo.com/v1/forecast?latitude=16.0544&longitude=108.2022&current=temperature_2m,weather_code&timezone=Asia%2FHo_Chi_Minh"
-          );
-          if (!res.ok) return;
-          const data = await res.json();
-          const cur = data && data.current;
-          if (cur && typeof cur.temperature_2m === "number") {
-            el.danangWeather.textContent = `${Math.round(cur.temperature_2m)}°C · ${weatherLabel(cur.weather_code)}`;
-          }
-        } catch (_) {
-          // Keep default label
-        }
-      }
-      fetchDaNangWeather();
-
-      // 2. Dynamic Ambient Stage Lighting (Thumbnail Color Sync)
+      // 1. Dynamic Ambient Stage Lighting
       function hashPalette(videoId) {
         let h = 0;
         for (let i = 0; i < videoId.length; i++) {
@@ -1258,52 +1699,33 @@
         if (!videoId) return;
         const thumbUrl = `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`;
         el.ambientThumb.src = thumbUrl;
+        el.miniPlayerThumb.src = thumbUrl;
 
         const [fallbackPrimary, fallbackSecondary] = hashPalette(videoId);
         applyAmbientColors(fallbackPrimary, fallbackSecondary);
+      }
 
-        // Attempt live color sampling from thumbnail when CORS allows
-        const probe = new Image();
-        probe.crossOrigin = "anonymous";
-        probe.onload = () => {
-          try {
-            const canvas = document.createElement("canvas");
-            canvas.width = 24;
-            canvas.height = 14;
-            const ctx = canvas.getContext("2d", { willReadFrequently: true });
-            if (!ctx) return;
-            ctx.drawImage(probe, 0, 0, 24, 14);
-            const pixels = ctx.getImageData(0, 0, 24, 14).data;
-            let r1 = 0, g1 = 0, b1 = 0, c1 = 0;
-            let r2 = 0, g2 = 0, b2 = 0, c2 = 0;
+      // 2. Categorization helper for Full Archive
+      function getSessionCategories(item) {
+        const text = `${item.title || ""} ${item.description || ""}`.toLowerCase();
+        const cats = new Set();
+        if (/interview|talk|episode|grassroots|conversation|q&a/.test(text)) {
+          cats.add("interview");
+        }
+        if (/\bdncr\s*x\b|\bđncr\s*x\b|festival|cafe|femme commune|surf & turf|secret guests|red ruby/.test(text)) {
+          cats.add("collab");
+        }
+        if (/dj|mix|house|techno|breakbeat|live|set|riverside|sirin|jdub|atrox|linhtonik|jungle lily|manuel|jimmyjaze|mo\/ss|on the air/.test(text) || cats.size === 0) {
+          cats.add("dj");
+        }
+        return Array.from(cats);
+      }
 
-            for (let i = 0; i < pixels.length; i += 4) {
-              const r = pixels[i], g = pixels[i + 1], b = pixels[i + 2];
-              const max = Math.max(r, g, b);
-              const min = Math.min(r, g, b);
-              const lum = (max + min) / 2;
-              const sat = max === min ? 0 : (max - min) / (255 - Math.abs(max + min - 255));
-              if (lum < 28 || lum > 235) continue;
-
-              if (sat > 0.25) {
-                r1 += r; g1 += g; b1 += b; c1++;
-              } else {
-                r2 += r; g2 += g; b2 += b; c2++;
-              }
-            }
-
-            if (c1 > 4) {
-              const p = `${Math.round(r1 / c1)}, ${Math.round(g1 / c1)}, ${Math.round(b1 / c1)}`;
-              const s = c2 > 4
-                ? `${Math.round(r2 / c2)}, ${Math.round(g2 / c2)}, ${Math.round(b2 / c2)}`
-                : fallbackSecondary;
-              applyAmbientColors(p, s);
-            }
-          } catch (_) {
-            // Tainted canvas; blurred ambient-thumb + curated palette already active
-          }
-        };
-        probe.src = `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/mqdefault.jpg`;
+      function primaryCategoryLabel(item) {
+        const cats = getSessionCategories(item);
+        if (cats.includes("interview")) return "Interview";
+        if (cats.includes("collab")) return "Collab";
+        return "DJ Set";
       }
 
       // 3. View Transitions + Broadcast Rendering
@@ -1363,7 +1785,7 @@
           const title = item.title || FALLBACK.title;
           el.broadcastTitle.textContent = title;
           el.miniPlayerTitle.textContent = title;
-          el.broadcastDesc.textContent = item.description || FALLBACK.description;
+          el.broadcastDesc.textContent = item.description || DEFAULT_DESC;
 
           if (isLive) {
             el.broadcastMode.textContent = "● Live Now";
@@ -1401,8 +1823,7 @@
       }
 
       function updateActiveArchiveCard() {
-        const cards = el.filmstripTrack.querySelectorAll(".archive-card");
-        cards.forEach((card) => {
+        document.querySelectorAll(".archive-card, .archive-grid-card").forEach((card) => {
           card.classList.toggle("is-active", card.dataset.videoId === activeVideoId);
         });
       }
@@ -1412,6 +1833,7 @@
         const shouldMini = stageOutOfView && !isTheaterMode && !miniDismissed;
         el.playerShell.classList.toggle("is-mini", shouldMini);
         el.stageAnchor.classList.toggle("has-mini", shouldMini);
+        document.body.classList.toggle("has-mini-player", shouldMini);
       }
 
       if ("IntersectionObserver" in window) {
@@ -1446,6 +1868,7 @@
 
       function scrollBackToStage() {
         miniDismissed = false;
+        syncMiniPlayerState();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
@@ -1467,12 +1890,143 @@
         }, 1800);
       });
 
-      // 5. Tactile Filmstrip Engine (rAF auto-scroll + pointer drag-to-scrub + momentum)
+      // 5. Schedule Renderer (ICT <-> My Local Time)
+      function getLocalTzShortName() {
+        try {
+          const parts = new Intl.DateTimeFormat(undefined, { timeZoneName: "short" }).formatToParts(new Date());
+          const tz = parts.find((p) => p.type === "timeZoneName");
+          return tz ? tz.value : "Local";
+        } catch (_) {
+          return "Local";
+        }
+      }
+
+      function formatTimeRange(startIso, endIso) {
+        const tzOpt = useLocalTz ? undefined : "Asia/Ho_Chi_Minh";
+        const fmt = new Intl.DateTimeFormat("en-GB", {
+          timeZone: tzOpt,
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        });
+        return `${fmt.format(new Date(startIso))}–${fmt.format(new Date(endIso))}`;
+      }
+
+      function formatScheduleDate(iso, { short = false } = {}) {
+        const tzOpt = useLocalTz ? undefined : "Asia/Ho_Chi_Minh";
+        return new Intl.DateTimeFormat("en-US", {
+          timeZone: tzOpt,
+          weekday: short ? "short" : "long",
+          month: short ? "short" : "long",
+          day: "numeric",
+          year: short ? undefined : "numeric",
+        }).format(new Date(iso));
+      }
+
+      function getNextUpcomingDay() {
+        const now = Date.now();
+        return BROADCAST_SCHEDULE.find((day) => new Date(day.endIso).getTime() > now) || BROADCAST_SCHEDULE[0];
+      }
+
+      function renderSchedule() {
+        const tzLabel = useLocalTz ? getLocalTzShortName() : "ICT";
+
+        // Update Next Live banner
+        const nextDay = getNextUpcomingDay();
+        if (nextDay && el.nextLiveWhen && el.nextLiveGuests) {
+          el.nextLiveWhen.textContent = `${formatScheduleDate(nextDay.startIso, { short: true })} · ${formatTimeRange(nextDay.startIso, nextDay.endIso)} ${tzLabel}`;
+          el.nextLiveGuests.textContent = nextDay.summaryGuests;
+        }
+
+        // Update timezone toggle buttons
+        el.tzIctBtn.classList.toggle("is-active", !useLocalTz);
+        el.tzIctBtn.setAttribute("aria-pressed", String(!useLocalTz));
+        el.tzLocalBtn.classList.toggle("is-active", useLocalTz);
+        el.tzLocalBtn.setAttribute("aria-pressed", String(useLocalTz));
+        el.tzLocalBtn.textContent = useLocalTz ? `Local (${tzLabel})` : "My Local Time";
+
+        // Render day cards
+        el.scheduleGrid.innerHTML = "";
+        BROADCAST_SCHEDULE.forEach((day) => {
+          const card = document.createElement("article");
+          card.className = "schedule-day-card";
+
+          const header = document.createElement("div");
+          header.className = "schedule-day-header";
+
+          const dateEl = document.createElement("h3");
+          dateEl.className = "schedule-day-date";
+          dateEl.textContent = formatScheduleDate(day.startIso);
+
+          const metaEl = document.createElement("span");
+          metaEl.className = "schedule-day-meta";
+          metaEl.textContent = `${formatTimeRange(day.startIso, day.endIso)} ${tzLabel}`;
+
+          header.appendChild(dateEl);
+          header.appendChild(metaEl);
+
+          const list = document.createElement("ul");
+          list.className = "schedule-slots";
+
+          day.slots.forEach((slot) => {
+            const li = document.createElement("li");
+            li.className = "schedule-slot";
+
+            const timeEl = document.createElement("span");
+            timeEl.className = "slot-time";
+            timeEl.textContent = `${formatTimeRange(slot.startIso, slot.endIso)} ${tzLabel}`;
+
+            const guestWrap = document.createElement("div");
+            guestWrap.className = "slot-guest-wrap";
+
+            const guestEl = document.createElement("span");
+            guestEl.className = "slot-guest";
+            guestEl.textContent = slot.guest;
+            guestWrap.appendChild(guestEl);
+
+            if (slot.instagram && slot.handle) {
+              const igLink = document.createElement("a");
+              igLink.className = "slot-ig";
+              igLink.href = slot.instagram;
+              igLink.target = "_blank";
+              igLink.rel = "noopener noreferrer";
+              igLink.textContent = `${slot.handle} ↗`;
+              guestWrap.appendChild(igLink);
+            }
+
+            const typeEl = document.createElement("span");
+            typeEl.className = "slot-type";
+            if (slot.type === "Live") typeEl.classList.add("is-live");
+            if (slot.type === "Interview") typeEl.classList.add("is-interview");
+            typeEl.textContent = slot.type;
+
+            li.appendChild(timeEl);
+            li.appendChild(guestWrap);
+            li.appendChild(typeEl);
+            list.appendChild(li);
+          });
+
+          card.appendChild(header);
+          card.appendChild(list);
+          el.scheduleGrid.appendChild(card);
+        });
+      }
+
+      el.tzIctBtn.addEventListener("click", () => {
+        useLocalTz = false;
+        renderSchedule();
+      });
+      el.tzLocalBtn.addEventListener("click", () => {
+        useLocalTz = true;
+        renderSchedule();
+      });
+
+      // 6. Tactile Filmstrip Engine
       const reel = {
         offset: 0,
         velocity: 0,
         halfWidth: 0,
-        baseSpeed: 36, // px per second
+        baseSpeed: 34,
         pausedByUser: false,
         hovered: false,
         dragging: false,
@@ -1519,18 +2073,10 @@
       }
       requestAnimationFrame(tickReel);
 
-      el.filmstripViewport.addEventListener("mouseenter", () => {
-        reel.hovered = true;
-      });
-      el.filmstripViewport.addEventListener("mouseleave", () => {
-        reel.hovered = false;
-      });
-      el.filmstripViewport.addEventListener("focusin", () => {
-        reel.hovered = true;
-      });
-      el.filmstripViewport.addEventListener("focusout", () => {
-        reel.hovered = false;
-      });
+      el.filmstripViewport.addEventListener("mouseenter", () => { reel.hovered = true; });
+      el.filmstripViewport.addEventListener("mouseleave", () => { reel.hovered = false; });
+      el.filmstripViewport.addEventListener("focusin", () => { reel.hovered = true; });
+      el.filmstripViewport.addEventListener("focusout", () => { reel.hovered = false; });
 
       el.filmstripViewport.addEventListener("pointerdown", (e) => {
         if (!reel.active || e.button !== 0) return;
@@ -1573,6 +2119,8 @@
 
       function selectArchiveItem(item, { autoplay = true, scroll = true } = {}) {
         userSelectedArchive = true;
+        miniDismissed = false;
+        syncMiniPlayerState();
         updateUrlDeepLink(item.videoId);
         renderBroadcast(item, { isLive: false, autoplay, animate: true });
         if (scroll) {
@@ -1590,7 +2138,8 @@
         }
         if (isClone) {
           card.setAttribute("aria-hidden", "true");
-          card.tabIndex = -1;
+          card.setAttribute("tabindex", "-1");
+          card.inert = true;
         }
 
         const thumb = document.createElement("div");
@@ -1628,7 +2177,7 @@
 
         const desc = document.createElement("span");
         desc.className = "archive-card-desc";
-        desc.textContent = item.description || FALLBACK.description;
+        desc.textContent = item.description || DEFAULT_DESC;
         body.appendChild(desc);
 
         card.appendChild(thumb);
@@ -1646,9 +2195,113 @@
         return card;
       }
 
+      // 7. Full Searchable Archive Grid
+      function renderArchiveGrid() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = archiveItems.filter((item) => {
+          const matchesCat =
+            activeFilter === "all" || getSessionCategories(item).includes(activeFilter);
+          if (!matchesCat) return false;
+          if (!q) return true;
+          const haystack = `${item.title || ""} ${item.description || ""} ${formatDate(item.published)}`.toLowerCase();
+          return haystack.includes(q);
+        });
+
+        el.archiveGridCount.textContent = `${filtered.length} ${filtered.length === 1 ? "session" : "sessions"}`;
+        el.archiveGridList.innerHTML = "";
+
+        if (filtered.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "archive-empty";
+          empty.style.gridColumn = "1 / -1";
+          empty.textContent = "No archived sessions match that search or filter. Try clearing your query or switching to All.";
+          el.archiveGridList.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach((item) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "archive-grid-card";
+          card.dataset.videoId = item.videoId;
+          if (item.videoId === activeVideoId) {
+            card.classList.add("is-active");
+          }
+
+          const thumb = document.createElement("div");
+          thumb.className = "archive-thumb";
+
+          const img = document.createElement("img");
+          img.src = `https://i.ytimg.com/vi/${encodeURIComponent(item.videoId)}/hqdefault.jpg`;
+          img.alt = item.title || "DNCR archive episode";
+          img.loading = "lazy";
+          thumb.appendChild(img);
+
+          const playingBadge = document.createElement("span");
+          playingBadge.className = "archive-playing-badge";
+          playingBadge.textContent = "Playing";
+          thumb.appendChild(playingBadge);
+
+          const catBadge = document.createElement("span");
+          catBadge.className = "archive-cat-badge";
+          catBadge.textContent = primaryCategoryLabel(item);
+          thumb.appendChild(catBadge);
+
+          const body = document.createElement("div");
+          body.className = "archive-body";
+
+          const date = document.createElement("span");
+          date.className = "archive-date";
+          date.textContent = formatDate(item.published) || "Archive";
+          body.appendChild(date);
+
+          const title = document.createElement("span");
+          title.className = "archive-card-title";
+          title.textContent = item.title || FALLBACK.title;
+          body.appendChild(title);
+
+          const desc = document.createElement("span");
+          desc.className = "archive-card-desc";
+          desc.textContent = item.description || DEFAULT_DESC;
+          body.appendChild(desc);
+
+          card.appendChild(thumb);
+          card.appendChild(body);
+          card.addEventListener("click", () => selectArchiveItem(item, { autoplay: true, scroll: true }));
+          el.archiveGridList.appendChild(card);
+        });
+      }
+
+      el.archiveSearch.addEventListener("input", () => {
+        searchQuery = el.archiveSearch.value;
+        el.archiveSearchClear.classList.toggle("hidden", !searchQuery);
+        renderArchiveGrid();
+      });
+
+      el.archiveSearchClear.addEventListener("click", () => {
+        searchQuery = "";
+        el.archiveSearch.value = "";
+        el.archiveSearchClear.classList.add("hidden");
+        renderArchiveGrid();
+        el.archiveSearch.focus();
+      });
+
+      el.filterChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          activeFilter = chip.dataset.filter || "all";
+          el.filterChips.forEach((c) => {
+            const active = c === chip;
+            c.classList.toggle("is-active", active);
+            c.setAttribute("aria-pressed", String(active));
+          });
+          renderArchiveGrid();
+        });
+      });
+
       function renderArchive(archive) {
-        const items = Array.isArray(archive) ? archive.slice(0, MAX_FILMSTRIP_ITEMS) : [];
+        const items = Array.isArray(archive) && archive.length > 0 ? archive : SEED_ARCHIVE;
         archiveItems = items;
+        const reelItems = items.slice(0, MAX_FILMSTRIP_ITEMS);
         const archiveKey = items.map((item) => item.videoId).join(",");
 
         if (archiveKey === lastArchiveKey) {
@@ -1660,37 +2313,23 @@
         el.filmstripTrack.innerHTML = "";
         reel.offset = 0;
 
-        if (items.length === 0) {
-          reel.active = false;
-          el.filmstripTrack.classList.add("is-static");
-          el.filmstripTrack.style.transform = "none";
-          el.reelToggle.classList.add("hidden");
-          el.archiveNote.textContent = "Watch full catalog on YouTube";
-          const empty = document.createElement("div");
-          empty.className = "archive-empty";
-          empty.textContent = "Recent archive episodes are temporarily unavailable. Visit @DaNangCommunityRadio on YouTube for the full broadcast catalog.";
-          el.filmstripTrack.appendChild(empty);
-          return;
-        }
-
-        reel.active = true;
-        el.filmstripTrack.classList.remove("is-static");
-        el.reelToggle.classList.remove("hidden");
+        reel.active = reelItems.length > 0;
+        el.filmstripTrack.classList.toggle("is-static", !reel.active);
+        el.reelToggle.classList.toggle("hidden", !reel.active);
         el.archiveNote.textContent = `${items.length} recent ${items.length === 1 ? "session" : "sessions"}`;
 
-        items.forEach((item, i) => {
-          el.filmstripTrack.appendChild(createArchiveCard(item, i, items.length, { isClone: false }));
+        reelItems.forEach((item, i) => {
+          el.filmstripTrack.appendChild(createArchiveCard(item, i, reelItems.length, { isClone: false }));
         });
-
-        // Duplicate once for seamless infinite filmstrip loop
-        items.forEach((item, i) => {
-          el.filmstripTrack.appendChild(createArchiveCard(item, i, items.length, { isClone: true }));
+        reelItems.forEach((item, i) => {
+          el.filmstripTrack.appendChild(createArchiveCard(item, i, reelItems.length, { isClone: true }));
         });
 
         requestAnimationFrame(measureReel);
+        renderArchiveGrid();
       }
 
-      // Keyboard Shortcuts: T (Theater), Esc (Exit Theater), Space (Pause Reel), Left/Right (Step)
+      // Keyboard Shortcuts
       window.addEventListener("keydown", (e) => {
         if (e.metaKey || e.ctrlKey || e.altKey) return;
         const tag = (e.target && e.target.tagName) || "";
@@ -1733,27 +2372,14 @@
 
       async function syncStatus({ isInitial = false } = {}) {
         const data = await fetchStatus();
-        if (!data) {
-          if (isInitial) {
-            renderHeaderStatus(FALLBACK);
-            if (initialDeepLinkId) {
-              renderBroadcast({ ...FALLBACK, videoId: initialDeepLinkId }, { isLive: false });
-            } else {
-              renderBroadcast(FALLBACK, { isLive: false });
-            }
-            renderArchive(FALLBACK.archive);
-          }
-          return;
-        }
+        if (!data) return;
 
         latestStatus = data;
         renderHeaderStatus(data);
         renderArchive(data.archive);
 
         if (isInitial && initialDeepLinkId) {
-          const matched = Array.isArray(data.archive)
-            ? data.archive.find((item) => item.videoId === initialDeepLinkId)
-            : null;
+          const matched = archiveItems.find((item) => item.videoId === initialDeepLinkId);
           renderBroadcast(
             matched || { ...FALLBACK, videoId: initialDeepLinkId, title: "DNCR Archive Session" },
             { isLive: false, autoplay: false }
@@ -1770,11 +2396,26 @@
 
       el.returnLiveBtn.addEventListener("click", () => {
         userSelectedArchive = false;
+        miniDismissed = false;
+        syncMiniPlayerState();
         updateUrlDeepLink(null, { clear: true });
         renderBroadcast(latestStatus, { isLive: Boolean(latestStatus.live), autoplay: true, animate: true });
       });
 
-      syncAmbientLighting(activeVideoId);
+      // Immediate zero-flicker initial render
+      renderSchedule();
+      renderArchive(SEED_ARCHIVE);
+      if (initialDeepLinkId) {
+        const matched = SEED_ARCHIVE.find((item) => item.videoId === initialDeepLinkId);
+        renderBroadcast(
+          matched || { ...FALLBACK, videoId: initialDeepLinkId, title: "DNCR Archive Session" },
+          { isLive: false, autoplay: false }
+        );
+      } else {
+        renderBroadcast(FALLBACK, { isLive: false, autoplay: false });
+      }
+      renderHeaderStatus(FALLBACK);
+
       syncStatus({ isInitial: true });
       setInterval(() => syncStatus({ isInitial: false }), POLL_INTERVAL_MS);
     })();

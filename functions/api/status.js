@@ -48,7 +48,7 @@ export async function onRequestGet() {
     // Proceed to RSS feed even if live check fails
   }
 
-  // 2. Fetch the last 10 full-length uploads (excluding Shorts) from YouTube RSS
+  // 2. Fetch up to 15 full-length uploads (excluding Shorts) from YouTube RSS
   const archive = [];
   try {
     const rssRes = await fetch(
@@ -61,7 +61,7 @@ export async function onRequestGet() {
       const entries = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)];
 
       for (const match of entries) {
-        if (archive.length >= 10) break;
+        if (archive.length >= 15) break;
         const entry = match[1];
 
         // Skip YouTube Shorts
