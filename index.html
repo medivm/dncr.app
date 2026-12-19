@@ -1041,6 +1041,29 @@
       color: var(--muted);
     }
 
+    .archive-duration-badge {
+      position: absolute;
+      bottom: 0.45rem;
+      right: 0.45rem;
+      padding: 0.15rem 0.4rem;
+      background-color: rgba(14, 14, 13, 0.88);
+      border: 1px solid rgba(243, 240, 232, 0.16);
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.06em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .archive-more-bar {
+      margin-top: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
     /* About & Community Hub */
     .about-section {
       border-top: 1px solid var(--border);
@@ -1391,7 +1414,7 @@
           <span class="section-hint">Drag to scrub · ← / → to step</span>
         </div>
         <div class="section-header-right">
-          <span id="archive-note" class="section-note">14 recent sessions</span>
+          <span id="archive-note" class="section-note">82 total sessions</span>
           <button id="reel-toggle" class="reel-toggle" type="button" aria-pressed="false">
             Pause Reel
           </button>
@@ -1446,7 +1469,7 @@
       <div class="section-header">
         <div class="section-header-left">
           <h2 id="full-archive-heading" class="section-title">Full Archive</h2>
-          <span id="archive-grid-count" class="section-note">14 sessions</span>
+          <span id="archive-grid-count" class="section-note">82 sessions</span>
         </div>
       </div>
 
@@ -1472,6 +1495,10 @@
       </div>
 
       <div id="archive-grid-list" class="archive-grid"></div>
+      <div id="archive-more-bar" class="archive-more-bar hidden">
+        <button id="archive-load-more" class="btn btn-accent" type="button">Load More</button>
+        <button id="archive-show-all" class="btn" type="button">Show All</button>
+      </div>
     </section>
 
     <section id="about" class="about-section" aria-labelledby="about-heading">
@@ -1767,12 +1794,19 @@
         archiveSearchClear: document.getElementById("archive-search-clear"),
         archiveGridCount: document.getElementById("archive-grid-count"),
         archiveGridList: document.getElementById("archive-grid-list"),
+        archiveMoreBar: document.getElementById("archive-more-bar"),
+        archiveLoadMore: document.getElementById("archive-load-more"),
+        archiveShowAll: document.getElementById("archive-show-all"),
         filterChips: Array.from(document.querySelectorAll(".filter-chip")),
       };
 
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const ARCHIVE_PAGE_SIZE = 24;
       let latestStatus = FALLBACK;
       let archiveItems = SEED_ARCHIVE.slice();
+      let fullCatalogItems = [];
+      let liveRssItems = [];
+      let visibleLimit = ARCHIVE_PAGE_SIZE;
       let activeVideoId = FALLBACK.videoId;
       let userSelectedArchive = false;
       let lastArchiveKey = null;
@@ -1824,10 +1858,10 @@
         if (/interview|talk|episode|grassroots|conversation|q&a/.test(text)) {
           cats.add("interview");
         }
-        if (/\bdncr\s*x\b|\bđncr\s*x\b|festival|cafe|femme commune|surf & turf|secret guests|red ruby/.test(text)) {
+        if (/\bdncr(?:\s+\d+)?\s*x\b|\bđncr(?:\s+\d+)?\s*x\b|in the dark|festival|cafe|femme commune|surf & turf|secret guests|red ruby|kong72|bassis|waats|turntables|piu piu|slice club|corner music|nhà bar|chăm chỉ|space garden/.test(text)) {
           cats.add("collab");
         }
-        if (/dj|mix|house|techno|breakbeat|live|set|riverside|sirin|jdub|atrox|linhtonik|jungle lily|manuel|jimmyjaze|mo\/ss|on the air/.test(text) || cats.size === 0) {
+        if (!/grassroots rising/.test(text) && (/dj|mix|house|techno|breakbeat|live|set|riverside|on the air|\bdncr\s*\d{3}\b|\bdncr\b/.test(text) || cats.size === 0)) {
           cats.add("dj");
         }
         return Array.from(cats);
@@ -2307,22 +2341,33 @@
         return card;
       }
 
-      // 7. Full Searchable Archive Grid
+      // 7. Full Searchable Archive Grid (all 82+ sessions)
+      function formatItemDate(item) {
+        return formatDate(item.published) || item.publishedText || "Archive";
+      }
+
       function renderArchiveGrid() {
         const q = searchQuery.trim().toLowerCase();
+        const isFiltered = Boolean(q) || activeFilter !== "all";
         const filtered = archiveItems.filter((item) => {
           const matchesCat =
             activeFilter === "all" || getSessionCategories(item).includes(activeFilter);
           if (!matchesCat) return false;
           if (!q) return true;
-          const haystack = `${item.title || ""} ${item.description || ""} ${formatDate(item.published)}`.toLowerCase();
+          const haystack = `${item.title || ""} ${item.description || ""} ${formatItemDate(item)}`.toLowerCase();
           return haystack.includes(q);
         });
 
-        el.archiveGridCount.textContent = `${filtered.length} ${filtered.length === 1 ? "session" : "sessions"}`;
+        const shown = isFiltered ? filtered : filtered.slice(0, visibleLimit);
+        const remaining = filtered.length - shown.length;
+
+        el.archiveGridCount.textContent = isFiltered
+          ? `${filtered.length} of ${archiveItems.length} sessions`
+          : `${archiveItems.length} ${archiveItems.length === 1 ? "session" : "sessions"}`;
         el.archiveGridList.innerHTML = "";
 
         if (filtered.length === 0) {
+          el.archiveMoreBar.classList.add("hidden");
           const empty = document.createElement("div");
           empty.className = "archive-empty";
           empty.style.gridColumn = "1 / -1";
@@ -2331,7 +2376,7 @@
           return;
         }
 
-        filtered.forEach((item) => {
+        shown.forEach((item) => {
           const card = document.createElement("button");
           card.type = "button";
           card.className = "archive-grid-card";
@@ -2359,12 +2404,19 @@
           catBadge.textContent = primaryCategoryLabel(item);
           thumb.appendChild(catBadge);
 
+          if (item.duration) {
+            const durBadge = document.createElement("span");
+            durBadge.className = "archive-duration-badge";
+            durBadge.textContent = item.duration;
+            thumb.appendChild(durBadge);
+          }
+
           const body = document.createElement("div");
           body.className = "archive-body";
 
           const date = document.createElement("span");
           date.className = "archive-date";
-          date.textContent = formatDate(item.published) || "Archive";
+          date.textContent = formatItemDate(item);
           body.appendChild(date);
 
           const title = document.createElement("span");
@@ -2382,7 +2434,25 @@
           card.addEventListener("click", () => selectArchiveItem(item, { autoplay: true, scroll: true }));
           el.archiveGridList.appendChild(card);
         });
+
+        if (remaining > 0) {
+          el.archiveMoreBar.classList.remove("hidden");
+          el.archiveLoadMore.textContent = `Load More (${Math.min(ARCHIVE_PAGE_SIZE, remaining)} of ${remaining} left)`;
+          el.archiveShowAll.textContent = `Show All ${filtered.length}`;
+        } else {
+          el.archiveMoreBar.classList.add("hidden");
+        }
       }
+
+      el.archiveLoadMore.addEventListener("click", () => {
+        visibleLimit += ARCHIVE_PAGE_SIZE;
+        renderArchiveGrid();
+      });
+
+      el.archiveShowAll.addEventListener("click", () => {
+        visibleLimit = archiveItems.length;
+        renderArchiveGrid();
+      });
 
       el.archiveSearch.addEventListener("input", () => {
         searchQuery = el.archiveSearch.value;
@@ -2410,11 +2480,39 @@
         });
       });
 
+      function mergeArchiveSources() {
+        const byId = new Map();
+        // Start with live RSS items (newest uploads first, exact dates & descriptions)
+        liveRssItems.forEach((item) => {
+          if (item && item.videoId && !byId.has(item.videoId)) {
+            byId.set(item.videoId, { ...item });
+          }
+        });
+        // Merge in full back-catalog archive.json (preserving duration / publishedText metadata)
+        const base = fullCatalogItems.length > 0 ? fullCatalogItems : SEED_ARCHIVE;
+        base.forEach((item) => {
+          if (!item || !item.videoId) return;
+          if (byId.has(item.videoId)) {
+            const existing = byId.get(item.videoId);
+            byId.set(item.videoId, {
+              ...item,
+              ...existing,
+              duration: existing.duration || item.duration || "",
+              publishedText: existing.publishedText || item.publishedText || "",
+              description: existing.description || item.description || "",
+            });
+          } else {
+            byId.set(item.videoId, { ...item });
+          }
+        });
+        return Array.from(byId.values());
+      }
+
       function renderArchive(archive) {
         const items = Array.isArray(archive) && archive.length > 0 ? archive : SEED_ARCHIVE;
         archiveItems = items;
         const reelItems = items.slice(0, MAX_FILMSTRIP_ITEMS);
-        const archiveKey = items.map((item) => item.videoId).join(",");
+        const archiveKey = `${items.length}:${items.slice(0, 5).map((item) => item.videoId).join(",")}`;
 
         if (archiveKey === lastArchiveKey) {
           updateActiveArchiveCard();
@@ -2428,7 +2526,7 @@
         reel.active = reelItems.length > 0;
         el.filmstripTrack.classList.toggle("is-static", !reel.active);
         el.reelToggle.classList.toggle("hidden", !reel.active);
-        el.archiveNote.textContent = `${items.length} recent ${items.length === 1 ? "session" : "sessions"}`;
+        el.archiveNote.textContent = `${items.length} total ${items.length === 1 ? "session" : "sessions"}`;
 
         reelItems.forEach((item, i) => {
           el.filmstripTrack.appendChild(createArchiveCard(item, i, reelItems.length, { isClone: false }));
@@ -2439,6 +2537,26 @@
 
         requestAnimationFrame(measureReel);
         renderArchiveGrid();
+      }
+
+      async function loadFullCatalog() {
+        try {
+          const res = await fetch("/archive.json", { cache: "no-cache" });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            fullCatalogItems = data;
+            renderArchive(mergeArchiveSources());
+            if (initialDeepLinkId) {
+              const matched = archiveItems.find((item) => item.videoId === initialDeepLinkId);
+              if (matched) {
+                renderBroadcast(matched, { isLive: false, autoplay: false });
+              }
+            }
+          }
+        } catch (_) {
+          // Keep SEED_ARCHIVE / live RSS items
+        }
       }
 
       // Keyboard Shortcuts
@@ -2488,7 +2606,10 @@
 
         latestStatus = data;
         renderHeaderStatus(data);
-        renderArchive(data.archive);
+        if (Array.isArray(data.archive) && data.archive.length > 0) {
+          liveRssItems = data.archive;
+          renderArchive(mergeArchiveSources());
+        }
 
         if (isInitial && initialDeepLinkId) {
           const matched = archiveItems.find((item) => item.videoId === initialDeepLinkId);
@@ -2528,6 +2649,7 @@
       }
       renderHeaderStatus(FALLBACK);
 
+      loadFullCatalog();
       syncStatus({ isInitial: true });
       setInterval(() => syncStatus({ isInitial: false }), POLL_INTERVAL_MS);
     })();
