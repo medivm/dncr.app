@@ -168,6 +168,15 @@ textarea:focus-visible {
   100% { height: 5px; }
 }
 
+/* Cross-Document Signal Tune View Transitions */
+@view-transition {
+  navigation: auto;
+}
+
+.telemetry-bar {
+  view-transition-name: telemetry-bar;
+}
+
 /* Sticky Top Header */
 .site-header {
   border-bottom: 1px solid var(--border);
@@ -178,7 +187,24 @@ textarea:focus-visible {
   position: sticky;
   top: 0;
   z-index: 40;
+  view-transition-name: site-header;
   transition: opacity 0.35s ease, border-color 0.35s ease;
+}
+
+/* 1px vermilion scroll progress signal line */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--accent), #f08a4b);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  z-index: 42;
+  opacity: 0.92;
+  will-change: transform;
 }
 
 .header-inner {
@@ -244,9 +270,32 @@ textarea:focus-visible {
 }
 
 .header-nav {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.25rem;
+}
+
+/* Sliding vermilion tuner needle under active/hovered nav link */
+.nav-tuner {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background-color: var(--accent);
+  box-shadow: 0 0 8px rgba(224, 79, 51, 0.55);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+}
+
+.nav-tuner.is-visible {
+  opacity: 1;
 }
 
 .nav-link {
@@ -534,6 +583,29 @@ textarea:focus-visible {
   color: var(--text);
 }
 
+::view-transition-old(root) {
+  animation: dncr-tune-out 180ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: dncr-tune-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-group(telemetry-bar),
+::view-transition-group(site-header) {
+  animation-duration: 0ms;
+}
+
+@keyframes dncr-tune-out {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0.2; transform: translateY(-4px); }
+}
+
+@keyframes dncr-tune-in {
+  from { opacity: 0.15; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -541,8 +613,18 @@ textarea:focus-visible {
 
   .ambient-wash,
   .status-indicator.is-live .status-dot,
-  .vu-meter.is-live .vu-bar {
+  .vu-meter.is-live .vu-bar,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
     animation: none;
+  }
+
+  .nav-tuner {
+    transition: none;
+  }
+
+  .scroll-progress {
+    display: none;
   }
 }
 

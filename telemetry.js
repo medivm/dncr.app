@@ -1,9 +1,12 @@
-/* Shared DNCR telemetry clock, weather, and mobile navigation menu */
+/* Shared DNCR telemetry clock, weather, mobile nav, scroll progress bar, and sliding tuner needle */
 (function () {
   const danangClock = document.getElementById("danang-clock");
   const danangWeather = document.getElementById("danang-weather");
   const mobileMenuBtn = document.getElementById("mobile-menu-btn");
   const mobileNav = document.getElementById("mobile-nav");
+  const siteHeader = document.querySelector(".site-header");
+  const headerNav = document.querySelector(".header-nav");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   if (danangClock) {
     const ictFormatter = new Intl.DateTimeFormat("en-GB", {
@@ -49,6 +52,7 @@
   }
   fetchDaNangWeather();
 
+  // Mobile navigation drawer
   if (mobileMenuBtn && mobileNav) {
     const setMenuOpen = (open) => {
       mobileNav.classList.toggle("is-open", open);
@@ -77,5 +81,136 @@
         mobileMenuBtn.focus();
       }
     });
+  }
+
+  // 1px vermilion scroll progress signal line on sticky header
+  if (siteHeader && !prefersReducedMotion.matches) {
+    const progressLine = document.createElement("div");
+    progressLine.className = "scroll-progress";
+    progressLine.setAttribute("aria-hidden", "true");
+    siteHeader.appendChild(progressLine);
+
+    let scrollRaf = null;
+    const updateProgress = () => {
+      scrollRaf = null;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      progressLine.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
+
+    const scheduleProgress = () => {
+      if (scrollRaf === null) {
+        scrollRaf = requestAnimationFrame(updateProgress);
+      }
+    };
+
+    window.addEventListener("scroll", scheduleProgress, { passive: true });
+    window.addEventListener("resize", scheduleProgress, { passive: true });
+    updateProgress();
+  }
+
+  // Sliding "tuner needle" indicator under active/hovered header nav link
+  if (headerNav) {
+    const navLinks = Array.from(headerNav.querySelectorAll(".nav-link"));
+    if (navLinks.length > 0) {
+      const tuner = document.createElement("span");
+      tuner.className = "nav-tuner";
+      tuner.setAttribute("aria-hidden", "true");
+      headerNav.appendChild(tuner);
+
+      let activeLink = headerNav.querySelector(".nav-link.is-active") || navLinks[0];
+
+      const positionTuner = (target) => {
+        if (!target || headerNav.offsetParent === null) {
+          tuner.classList.remove("is-visible");
+          return;
+        }
+        const navRect = headerNav.getBoundingClientRect();
+        const linkRect = target.getBoundingClientRect();
+        if (linkRect.width === 0) return;
+        const offsetX = linkRect.left - navRect.left;
+        tuner.style.width = `${linkRect.width}px`;
+        tuner.style.transform = `translate3d(${offsetX}px, 0, 0)`;
+        tuner.classList.add("is-visible");
+      };
+
+      const setActiveNav = (target) => {
+        if (!target || target === activeLink) {
+          positionTuner(activeLink);
+          return;
+        }
+        navLinks.forEach((link) => link.classList.toggle("is-active", link === target));
+        activeLink = target;
+        positionTuner(target);
+      };
+
+      navLinks.forEach((link) => {
+        link.addEventListener("mouseenter", () => positionTuner(link));
+        link.addEventListener("focus", () => positionTuner(link));
+      });
+      headerNav.addEventListener("mouseleave", () => positionTuner(activeLink));
+      headerNav.addEventListener("focusout", (e) => {
+        if (!headerNav.contains(e.relatedTarget)) positionTuner(activeLink);
+      });
+
+      window.addEventListener("resize", () => positionTuner(activeLink), { passive: true });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => positionTuner(activeLink));
+      }
+      requestAnimationFrame(() => positionTuner(activeLink));
+
+      // Scroll-spy for on-page sections (#about, #schedule, #archive-grid)
+      const sectionTargets = [
+        { id: "about", link: headerNav.querySelector('.nav-link[href="#about"]') },
+        { id: "schedule", link: headerNav.querySelector('.nav-link[href="#schedule"]') },
+        { id: "archive-grid", link: headerNav.querySelector('.nav-link[href="#archive-grid"]') },
+      ]
+        .map((entry) => ({ el: document.getElementById(entry.id), link: entry.link }))
+        .filter((entry) => entry.el && entry.link);
+
+      const homeLink = headerNav.querySelector('.nav-link[href="/"]');
+
+      if (sectionTargets.length > 0 && "IntersectionObserver" in window) {
+        const visibleMap = new Map();
+
+        const pickCurrentSection = () => {
+          if (window.scrollY < 260 && homeLink) {
+            setActiveNav(homeLink);
+            return;
+          }
+          let best = null;
+          visibleMap.forEach((ratio, id) => {
+            if (ratio > 0 && (!best || ratio > best.ratio)) {
+              best = { id, ratio };
+            }
+          });
+          if (best) {
+            const match = sectionTargets.find((t) => t.el.id === best.id);
+            if (match) setActiveNav(match.link);
+          }
+        };
+
+        const spy = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              visibleMap.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+            });
+            pickCurrentSection();
+          },
+          { rootMargin: "-18% 0px -55% 0px", threshold: [0, 0.15, 0.35, 0.6] }
+        );
+
+        sectionTargets.forEach((t) => spy.observe(t.el));
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (window.scrollY < 260 && homeLink) {
+              setActiveNav(homeLink);
+            }
+          },
+          { passive: true }
+        );
+      }
+    }
   }
 })();
