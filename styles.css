@@ -659,7 +659,7 @@ textarea:focus-visible {
   }
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1320px) {
   .brand-divider,
   .brand-text {
     display: none;
