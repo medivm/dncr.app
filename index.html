@@ -2565,7 +2565,7 @@
               kind: existing.kind || item.kind || "video",
               duration: existing.duration || item.duration || "",
               publishedText: existing.publishedText || item.publishedText || "",
-              description: existing.description || item.description || "",
+              description: item.description || existing.description || "",
             });
           } else {
             byId.set(item.videoId, { ...item });
