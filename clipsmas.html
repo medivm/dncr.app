@@ -547,8 +547,8 @@
           One brand-new DJ set premiere every single day from now until New Year's Day. Unreleased sessions, club collaborations, and favorite selectors captured across central Vietnam — dropping daily on Da Nang Community Radio.
         </p>
         <div class="clipsmas-hero-actions">
-          <a class="btn btn-accent" href="https://www.youtube.com/watch?v=aEjmrtmv2ok" target="_blank" rel="noopener noreferrer" data-i18n="clipsmas.cta.watch">
-            Watch Day 02 Premiere ↗
+          <a class="btn btn-accent" id="hero-watch" href="https://www.youtube.com/@DaNangCommunityRadio" target="_blank" rel="noopener noreferrer">
+            Watch the Premiere ↗
           </a>
           <a class="btn" href="https://www.youtube.com/@DaNangCommunityRadio?sub_confirmation=1" target="_blank" rel="noopener noreferrer" data-i18n="clipsmas.cta.sub">
             Subscribe for Drops ↗
@@ -562,7 +562,7 @@
         <div id="countdown-value" class="countdown-value">--:--:--</div>
         <span id="countdown-sub" class="countdown-sub">BAND-IT on the Hoi An Riverside | DNCR x Orka Station</span>
         <div class="countdown-meta">
-          <span>Dec 21 → Jan 1</span>
+          <span data-i18n="clipsmas.range">Dec 21 → Jan 1</span>
           <span id="clipsmas-progress">3 / 12 Announced</span>
         </div>
       </div>
@@ -571,32 +571,30 @@
     <section class="spotlight-section" aria-labelledby="spotlight-heading">
       <div class="section-header">
         <div class="section-header-left">
-          <h2 id="spotlight-heading" class="section-title" data-i18n="clipsmas.spotlight.title">Day 02 Spotlight</h2>
-          <span class="section-hint" data-i18n="clipsmas.spotlight.hint">Today's Premiere</span>
+          <h2 id="spotlight-heading" class="section-title">Spotlight</h2>
+          <span id="spotlight-hint" class="section-hint"></span>
         </div>
       </div>
 
       <div class="spotlight-card">
         <div class="spotlight-player">
           <iframe
-            src="https://www.youtube-nocookie.com/embed/aEjmrtmv2ok?rel=0&modestbranding=1"
-            title="Day 02 — BAND-IT on the Hoi An Riverside | DNCR x Orka Station | Breakbeat, Minimal, House, Acid"
+            id="spotlight-frame"
+            title="Clipsmas premiere"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen
           ></iframe>
         </div>
         <div class="spotlight-body">
-          <span class="spotlight-kicker" data-i18n="clipsmas.spotlight.kicker">● Day 02 · Today's Premiere</span>
-          <h3 class="spotlight-title">BAND-IT on the Hoi An Riverside | DNCR x Orka Station | Breakbeat, Minimal, House, Acid</h3>
-          <span id="spotlight-time" class="spotlight-time">Tue, Dec 22, 2026 · 17:00 ICT</span>
-          <p class="spotlight-desc">
-            BAND-IT is the production and DJ duo of Justfin and CSE Beats. Catch Day 02 of 12 Days of Clipsmas recorded along the Hoi An Riverside.
-          </p>
+          <span id="spotlight-kicker" class="spotlight-kicker"></span>
+          <h3 id="spotlight-title" class="spotlight-title"></h3>
+          <span id="spotlight-time" class="spotlight-time"></span>
+          <p id="spotlight-desc" class="spotlight-desc"></p>
           <div class="spotlight-actions">
-            <a class="btn btn-accent" href="https://www.youtube.com/watch?v=aEjmrtmv2ok" target="_blank" rel="noopener noreferrer" data-i18n="clipsmas.spotlight.notify">
-              Notify / Watch on YouTube ↗
+            <a id="spotlight-watch" class="btn btn-accent" href="https://www.youtube.com/@DaNangCommunityRadio" target="_blank" rel="noopener noreferrer">
+              Watch on YouTube ↗
             </a>
-            <a class="btn" href="/?v=aEjmrtmv2ok" data-i18n="clipsmas.spotlight.stage">Open on Radio Stage →</a>
+            <a id="spotlight-stage" class="btn" href="/" data-i18n="clipsmas.spotlight.stage">Open on Radio Stage →</a>
           </div>
         </div>
       </div>
@@ -623,12 +621,12 @@
       <div>
         <h2 class="clipsmas-callout-title" data-i18n="clipsmas.callout.title">Don't miss a single drop.</h2>
         <p class="clipsmas-callout-copy" data-i18n="clipsmas.callout.copy">
-          New artists are unveiled every day through January 1. Subscribe on YouTube and follow @danangcommunityradio on Instagram for daily premiere alerts — or catch the Dec 27 live broadcast.
+          New artists are unveiled every day through January 1. Subscribe on YouTube and follow @danangcommunityradio on Instagram for daily premiere alerts — or catch our live broadcasts on Sundays.
         </p>
       </div>
       <div class="clipsmas-hero-actions">
         <a class="btn" href="https://www.instagram.com/danangcommunityradio/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-        <a class="btn btn-accent" href="/#schedule" data-i18n="clipsmas.callout.cta">Dec 27 Live Schedule →</a>
+        <a class="btn btn-accent" href="/#schedule" data-i18n="clipsmas.callout.cta">Live Schedule →</a>
       </div>
     </section>
   </main>
@@ -647,66 +645,35 @@
     </div>
   </footer>
 
-  <script src="/i18n.js?v=20261222c"></script>
+  <script src="/i18n.js?v=20261222d"></script>
+  <script src="/premieres.js?v=20261222d"></script>
   <script src="/telemetry.js?v=20261222c"></script>
   <script>
     (function () {
-      // Update each day's videoId, title, and scheduledStartIso as premieres are announced
-      const CLIPSMAS_DAYS = [
-        {
-          day: 1,
-          dateIso: "2026-12-21T10:00:00+00:00", // 17:00 ICT
-          title: "Biscuit | DNCR x Nha Bar",
-          videoId: "4XxzZAg_nYY",
-          timeConfirmed: true,
-          note: "Opening premiere of 12 Days of Clipsmas",
-        },
-        {
-          day: 2,
-          dateIso: "2026-12-22T10:00:00+00:00", // 17:00 ICT
-          title: "BAND-IT on the Hoi An Riverside | DNCR x Orka Station | Breakbeat, Minimal, House, Acid",
-          videoId: "aEjmrtmv2ok",
-          timeConfirmed: true,
-          note: "Today's premiere",
-        },
-        {
-          day: 3,
-          dateIso: "2026-12-23T10:00:00+00:00", // 17:00 ICT
-          title: "Red | DNCR x Danang Summer Fest",
-          videoId: "RU_yhC6UKhs",
-          timeConfirmed: true,
-          note: "Tomorrow's premiere",
-        },
-        { day: 4, dateIso: "2026-12-24T10:00:00+00:00", title: null, videoId: null, timeConfirmed: false },
-        { day: 5, dateIso: "2026-12-25T10:00:00+00:00", title: null, videoId: null, timeConfirmed: false },
-        { day: 6, dateIso: "2026-12-26T10:00:00+00:00", title: null, videoId: null, timeConfirmed: false },
-        {
-          day: 7,
-          dateIso: "2026-12-27T10:00:00+00:00",
-          title: null,
-          videoId: null,
-          timeConfirmed: false,
-          specialLink: { label: "Also: Live Sunday (14:00 ICT) →", href: "/#schedule" },
-        },
-        { day: 8, dateIso: "2026-12-28T10:00:00+00:00", title: null, videoId: null, timeConfirmed: false },
-        { day: 9, dateIso: "2026-12-29T10:00:00+00:00", title: null, videoId: null, timeConfirmed: false },
-        { day: 10, dateIso: "2026-12-30T10:00:00+00:00", title: null, videoId: null, timeConfirmed: false },
-        { day: 11, dateIso: "2026-12-31T10:00:00+00:00", title: null, videoId: null, timeConfirmed: false },
-        {
-          day: 12,
-          dateIso: "2027-01-01T10:00:00+00:00",
-          title: null,
-          videoId: null,
-          timeConfirmed: false,
-          note: "New Year's Day finale",
-        },
-      ];
+      // Days are announced in /premieres.js, shared with the homepage
+      const PREMIERES = window.DNCR_PREMIERES;
+      const CLIPSMAS_DAYS = PREMIERES.all;
+      const { ictDateKey } = PREMIERES;
+
+      const t = (key, fallback) => (window.DNCR_I18N ? window.DNCR_I18N.t(key, fallback) : fallback);
+      const isVi = () => Boolean(window.DNCR_I18N && window.DNCR_I18N.getLang() === "vi");
+      const dateLocale = () => (isVi() ? "vi-VN" : "en-US");
+      const dayLabel = (item) => `${t("clipsmas.day", "Day")} ${String(item.day).padStart(2, "0")}`;
 
       const el = {
         grid: document.getElementById("clipsmas-grid"),
         tzIctBtn: document.getElementById("tz-ict-btn"),
         tzLocalBtn: document.getElementById("tz-local-btn"),
+        heroWatch: document.getElementById("hero-watch"),
+        spotlightHeading: document.getElementById("spotlight-heading"),
+        spotlightHint: document.getElementById("spotlight-hint"),
+        spotlightFrame: document.getElementById("spotlight-frame"),
+        spotlightKicker: document.getElementById("spotlight-kicker"),
+        spotlightTitle: document.getElementById("spotlight-title"),
         spotlightTime: document.getElementById("spotlight-time"),
+        spotlightDesc: document.getElementById("spotlight-desc"),
+        spotlightWatch: document.getElementById("spotlight-watch"),
+        spotlightStage: document.getElementById("spotlight-stage"),
         countdownLabel: document.getElementById("countdown-label"),
         countdownValue: document.getElementById("countdown-value"),
         countdownSub: document.getElementById("countdown-sub"),
@@ -728,7 +695,7 @@
 
       function formatDayDate(iso) {
         const tzOpt = useLocalTz ? undefined : "Asia/Ho_Chi_Minh";
-        return new Intl.DateTimeFormat("en-US", {
+        return new Intl.DateTimeFormat(dateLocale(), {
           timeZone: tzOpt,
           weekday: "short",
           month: "short",
@@ -740,7 +707,7 @@
         const tzOpt = useLocalTz ? undefined : "Asia/Ho_Chi_Minh";
         const tzLabel = useLocalTz ? getLocalTzShortName() : "ICT";
         const d = new Date(iso);
-        const datePart = new Intl.DateTimeFormat("en-US", {
+        const datePart = new Intl.DateTimeFormat(dateLocale(), {
           timeZone: tzOpt,
           weekday: "short",
           month: "short",
@@ -768,31 +735,65 @@
         return `${timePart} ${tzLabel}`;
       }
 
-      function ictDateKey(ts) {
-        return new Intl.DateTimeFormat("en-CA", {
-          timeZone: "Asia/Ho_Chi_Minh",
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit",
-        }).format(new Date(ts));
+      function relativeNote(item, now) {
+        if (!item.videoId) return null;
+        const key = ictDateKey(new Date(item.dateIso).getTime());
+        if (key === ictDateKey(now)) return t("clipsmas.note.today", "Today's premiere");
+        if (key === ictDateKey(now + 86400000)) return t("clipsmas.note.tomorrow", "Tomorrow's premiere");
+        return null;
+      }
+
+      function renderSpotlight() {
+        const item = PREMIERES.spotlight();
+        if (!item) return;
+        const now = Date.now();
+        const upcoming = PREMIERES.isUpcoming(item, now);
+        const when =
+          relativeNote(item, now) ||
+          (upcoming ? t("clipsmas.note.next", "Next premiere") : t("clipsmas.note.latest", "Latest premiere"));
+        const watchUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(item.videoId)}`;
+
+        el.heroWatch.href = watchUrl;
+        el.heroWatch.textContent = isVi()
+          ? `${t("clipsmas.watchPremiere", "Watch")} ${dayLabel(item)} ↗`
+          : `Watch ${dayLabel(item)} Premiere ↗`;
+        el.spotlightHeading.textContent = isVi()
+          ? `${t("clipsmas.spotlight", "Spotlight")} ${dayLabel(item)}`
+          : `${dayLabel(item)} Spotlight`;
+        el.spotlightHint.textContent = when;
+        el.spotlightKicker.textContent = `● ${dayLabel(item)} · ${when}`;
+        el.spotlightTitle.textContent = item.title;
+        el.spotlightTime.textContent = formatFullDateTime(item.dateIso);
+        el.spotlightDesc.textContent = item.description || "";
+        el.spotlightWatch.href = watchUrl;
+        el.spotlightWatch.textContent = upcoming
+          ? t("clipsmas.spotlight.notify", "Notify / Watch on YouTube ↗")
+          : t("clipsmas.spotlight.watch", "Watch on YouTube ↗");
+        el.spotlightStage.href = `/?v=${encodeURIComponent(item.videoId)}`;
+
+        // Only touch the player when the video changes, so nothing playing is interrupted
+        const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(item.videoId)}?rel=0&modestbranding=1`;
+        if (el.spotlightFrame.getAttribute("src") !== src) {
+          el.spotlightFrame.setAttribute("src", src);
+          el.spotlightFrame.title = `${dayLabel(item)} — ${item.title}`;
+        }
       }
 
       function renderCalendar() {
         const now = Date.now();
         const todayIct = ictDateKey(now);
         const announcedItems = CLIPSMAS_DAYS.filter((d) => Boolean(d.videoId));
-        el.progress.textContent = `${announcedItems.length} / ${CLIPSMAS_DAYS.length} Announced`;
+        el.progress.textContent = `${announcedItems.length} / ${CLIPSMAS_DAYS.length} ${t("clipsmas.announced", "Announced")}`;
 
         el.tzIctBtn.classList.toggle("is-active", !useLocalTz);
         el.tzIctBtn.setAttribute("aria-pressed", String(!useLocalTz));
         el.tzLocalBtn.classList.toggle("is-active", useLocalTz);
         el.tzLocalBtn.setAttribute("aria-pressed", String(useLocalTz));
-        el.tzLocalBtn.textContent = useLocalTz ? `Local (${getLocalTzShortName()})` : "My Local Time";
+        el.tzLocalBtn.textContent = useLocalTz
+          ? `${t("tz.localShort", "Local")} (${getLocalTzShortName()})`
+          : t("tz.local", "My Local Time");
 
-        const spotlightItem = CLIPSMAS_DAYS.find((d) => d.day === 2) || announcedItems[announcedItems.length - 1];
-        if (el.spotlightTime && spotlightItem) {
-          el.spotlightTime.textContent = formatFullDateTime(spotlightItem.dateIso);
-        }
+        renderSpotlight();
 
         el.grid.innerHTML = "";
         CLIPSMAS_DAYS.forEach((item) => {
@@ -825,15 +826,17 @@
 
           const badge = document.createElement("span");
           badge.className = "day-badge";
-          badge.textContent = `Day ${String(item.day).padStart(2, "0")}`;
+          badge.textContent = dayLabel(item);
           visual.appendChild(badge);
 
           const statusPill = document.createElement("span");
           statusPill.className = "day-status-pill";
           if (isAnnounced) {
-            statusPill.textContent = isLiveOrPast ? "Premiered" : "Premiere Set";
+            statusPill.textContent = isLiveOrPast
+              ? t("clipsmas.pill.premiered", "Premiered")
+              : t("clipsmas.pill.set", "Premiere Set");
           } else {
-            statusPill.textContent = "Unannounced";
+            statusPill.textContent = t("clipsmas.pill.unannounced", "Unannounced");
           }
           visual.appendChild(statusPill);
 
@@ -847,20 +850,24 @@
 
           const titleEl = document.createElement("h3");
           titleEl.className = "day-title";
-          titleEl.textContent = isAnnounced ? item.title : "Artist Drop — TBA";
+          titleEl.textContent = isAnnounced ? item.title : t("clipsmas.tba", "Artist Drop — TBA");
           body.appendChild(titleEl);
 
           const metaEl = document.createElement("span");
           metaEl.className = "day-meta";
+          const verb = isLiveOrPast
+            ? t("clipsmas.pill.premiered", "Premiered")
+            : t("clipsmas.premieres", "Premieres");
           metaEl.textContent = item.timeConfirmed
-            ? `Premieres ${formatTimeOnly(item.dateIso)}`
-            : "Daily Premiere · Time TBA";
+            ? `${verb} ${formatTimeOnly(item.dateIso)}`
+            : t("clipsmas.timeTba", "Daily Premiere · Time TBA");
           body.appendChild(metaEl);
 
-          if (item.note) {
+          const note = relativeNote(item, now) || (item.note ? t(item.note.key, item.note.text) : null);
+          if (note) {
             const noteEl = document.createElement("span");
             noteEl.className = "day-note";
-            noteEl.textContent = item.note;
+            noteEl.textContent = note;
             body.appendChild(noteEl);
           }
 
@@ -868,7 +875,7 @@
             const special = document.createElement("a");
             special.className = "day-note";
             special.href = item.specialLink.href;
-            special.textContent = item.specialLink.label;
+            special.textContent = t(item.specialLink.key, item.specialLink.text);
             body.appendChild(special);
           }
 
@@ -881,7 +888,9 @@
             ytBtn.href = `https://www.youtube.com/watch?v=${encodeURIComponent(item.videoId)}`;
             ytBtn.target = "_blank";
             ytBtn.rel = "noopener noreferrer";
-            ytBtn.textContent = isLiveOrPast ? "Watch ↗" : "Notify / Watch ↗";
+            ytBtn.textContent = isLiveOrPast
+              ? t("clipsmas.watch", "Watch ↗")
+              : t("clipsmas.notify", "Notify / Watch ↗");
             actions.appendChild(ytBtn);
 
             body.appendChild(actions);
@@ -893,15 +902,24 @@
         });
       }
 
+      // Refresh labels when a premiere goes out or the day turns over in Da Nang
+      const calendarState = (now) =>
+        `${ictDateKey(now)}:${CLIPSMAS_DAYS.filter((d) => PREMIERES.isUpcoming(d, now)).length}`;
+      let lastCalendarState = calendarState(Date.now());
+
       function tickCountdown() {
         const now = Date.now();
+        if (calendarState(now) !== lastCalendarState) {
+          lastCalendarState = calendarState(now);
+          renderCalendar();
+        }
         const nextItem =
           CLIPSMAS_DAYS.find((d) => new Date(d.dateIso).getTime() > now) || null;
 
         if (!nextItem) {
-          el.countdownLabel.textContent = "Series Complete";
+          el.countdownLabel.textContent = t("clipsmas.complete", "Series Complete");
           el.countdownValue.textContent = "12 / 12";
-          el.countdownSub.textContent = "Happy New Year from DNCR";
+          el.countdownSub.textContent = t("clipsmas.happyNewYear", "Happy New Year from DNCR");
           return;
         }
 
@@ -912,10 +930,10 @@
         const secs = Math.floor((diff % 60000) / 1000);
         const pad = (n) => String(n).padStart(2, "0");
 
-        el.countdownLabel.textContent = `Next Drop · Day ${String(nextItem.day).padStart(2, "0")}`;
+        el.countdownLabel.textContent = `${t("clipsmas.nextDrop", "Next Drop")} · ${dayLabel(nextItem)}`;
         el.countdownValue.textContent =
           days > 0 ? `${days}d ${pad(hrs)}h ${pad(mins)}m` : `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
-        el.countdownSub.textContent = nextItem.title || "Artist Announcement Soon";
+        el.countdownSub.textContent = nextItem.title || t("clipsmas.soon", "Artist Announcement Soon");
       }
 
       el.tzIctBtn.addEventListener("click", () => {
@@ -931,18 +949,22 @@
       el.copyBtn.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(window.location.href);
-          el.copyBtn.textContent = "Copied ✓";
+          el.copyBtn.textContent = t("player.copied", "Copied ✓");
         } catch (_) {
-          el.copyBtn.textContent = "Link Ready";
+          el.copyBtn.textContent = t("player.linkReady", "Link Ready");
         }
         setTimeout(() => {
-          el.copyBtn.textContent = "Copy Link";
+          el.copyBtn.textContent = t("player.copyLink", "Copy Link");
         }, 1800);
       });
 
       renderCalendar();
       tickCountdown();
       setInterval(tickCountdown, 1000);
+      window.addEventListener("dncr:langchange", () => {
+        renderCalendar();
+        tickCountdown();
+      });
     })();
   </script>
 </body>
