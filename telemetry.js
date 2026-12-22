@@ -154,6 +154,7 @@
       });
 
       window.addEventListener("resize", () => positionTuner(activeLink), { passive: true });
+      window.addEventListener("dncr:langchange", () => requestAnimationFrame(() => positionTuner(activeLink)));
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => positionTuner(activeLink));
       }

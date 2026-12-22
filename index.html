@@ -1300,23 +1300,23 @@
         <span class="brand-divider" aria-hidden="true"></span>
         <span class="brand-text">
           <span class="brand-name">Da Nang Community Radio</span>
-          <span class="brand-location">Audiovisual Radio · Central Vietnam</span>
+          <span class="brand-location" data-i18n="brand.location">Audiovisual Radio · Central Vietnam</span>
         </span>
       </a>
 
       <nav class="header-nav" aria-label="Primary Navigation">
-        <a class="nav-link is-active" href="/">On Air</a>
-        <a class="nav-link" href="/clipsmas">Clipsmas</a>
-        <a class="nav-link" href="#about">About</a>
-        <a class="nav-link" href="#schedule">Schedule</a>
-        <a class="nav-link" href="#archive-grid">Archive</a>
-        <a class="nav-link nav-link-accent" href="/get-involved">Get Involved</a>
+        <a class="nav-link is-active" href="/" data-i18n="nav.onair">On Air</a>
+        <a class="nav-link" href="/clipsmas" data-i18n="nav.clipsmas">Clipsmas</a>
+        <a class="nav-link" href="#about" data-i18n="nav.about">About</a>
+        <a class="nav-link" href="#schedule" data-i18n="nav.schedule">Schedule</a>
+        <a class="nav-link" href="#archive-grid" data-i18n="nav.archive">Archive</a>
+        <a class="nav-link nav-link-accent" href="/get-involved" data-i18n="nav.involved">Get Involved</a>
       </nav>
 
       <div class="header-meta">
         <div id="status-indicator" class="status-indicator" aria-live="polite">
           <span class="status-dot" aria-hidden="true"></span>
-          <span id="status-label">Off Air · Archive</span>
+          <span id="status-label" data-i18n="status.offair">Off Air · Archive</span>
         </div>
         <a
           class="channel-link"
@@ -1339,13 +1339,13 @@
   </header>
 
   <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation">
-    <a class="mobile-nav-link" href="/"><span>On Air</span><span>→</span></a>
-    <a class="mobile-nav-link is-accent" href="/clipsmas"><span>12 Days of Clipsmas</span><span>★</span></a>
-    <a class="mobile-nav-link" href="#about"><span>About DNCR</span><span>→</span></a>
-    <a class="mobile-nav-link" href="#schedule"><span>Upcoming Schedule</span><span>→</span></a>
-    <a class="mobile-nav-link" href="#archive-grid"><span>Full Archive</span><span>→</span></a>
-    <a class="mobile-nav-link is-accent" href="/get-involved"><span>Get Involved</span><span>→</span></a>
-    <a class="mobile-nav-link" href="https://www.youtube.com/@DaNangCommunityRadio" target="_blank" rel="noopener noreferrer"><span>YouTube Channel</span><span>↗</span></a>
+    <a class="mobile-nav-link" href="/"><span data-i18n="mnav.onair">On Air</span><span>→</span></a>
+    <a class="mobile-nav-link is-accent" href="/clipsmas"><span data-i18n="mnav.clipsmas">12 Days of Clipsmas</span><span>★</span></a>
+    <a class="mobile-nav-link" href="#about"><span data-i18n="mnav.about">About DNCR</span><span>→</span></a>
+    <a class="mobile-nav-link" href="#schedule"><span data-i18n="mnav.schedule">Upcoming Schedule</span><span>→</span></a>
+    <a class="mobile-nav-link" href="#archive-grid"><span data-i18n="mnav.archive">Full Archive</span><span>→</span></a>
+    <a class="mobile-nav-link is-accent" href="/get-involved"><span data-i18n="mnav.involved">Get Involved</span><span>→</span></a>
+    <a class="mobile-nav-link" href="https://www.youtube.com/@DaNangCommunityRadio" target="_blank" rel="noopener noreferrer"><span data-i18n="mnav.youtube">YouTube Channel</span><span>↗</span></a>
   </nav>
 
   <main class="main-content">
@@ -1362,8 +1362,8 @@
         </div>
 
         <div class="stage-placeholder" aria-hidden="true">
-          <span>Playing in Mini-Player</span>
-          <button id="restore-stage-btn" class="btn" type="button">Return to Stage ↑</button>
+          <span data-i18n="mini.playing">Playing in Mini-Player</span>
+          <button id="restore-stage-btn" class="btn" type="button" data-i18n="mini.restore">Return to Stage ↑</button>
         </div>
 
         <div id="player-shell" class="player-shell">
@@ -1376,7 +1376,7 @@
           <div class="mini-player-bar">
             <span id="mini-player-title" class="mini-player-title">BAND-IT on the Hoi An Riverside | DNCR x Orka Station | Breakbeat, Minimal, House, Acid</span>
             <div class="mini-player-actions">
-              <button id="mini-expand-btn" class="mini-btn" type="button" title="Return to main stage" aria-label="Return to main stage">Expand ↑</button>
+              <button id="mini-expand-btn" class="mini-btn" type="button" title="Return to main stage" aria-label="Return to main stage" data-i18n="mini.expand">Expand ↑</button>
               <button id="mini-close-btn" class="mini-btn" type="button" title="Dismiss mini-player" aria-label="Dismiss mini-player">×</button>
             </div>
           </div>
@@ -1394,7 +1394,7 @@
       <div class="broadcast-info">
         <div class="broadcast-copy">
           <div class="broadcast-kicker">
-            <span id="broadcast-mode" class="live-tag">● Upcoming Premiere</span>
+            <span id="broadcast-mode" class="live-tag" data-i18n="player.mode.premiere">● Upcoming Premiere</span>
             <span id="broadcast-date">Tue, Dec 22 · 17:00 ICT</span>
           </div>
           <h1 id="broadcast-title" class="broadcast-title">BAND-IT on the Hoi An Riverside | DNCR x Orka Station | Breakbeat, Minimal, House, Acid</h1>
@@ -1404,13 +1404,13 @@
         </div>
 
         <div class="broadcast-actions">
-          <button id="return-live-btn" class="btn btn-accent hidden" type="button">
+          <button id="return-live-btn" class="btn btn-accent hidden" type="button" data-i18n="player.returnLive">
             ● Return to Live
           </button>
           <button id="theater-btn" class="btn" type="button" aria-pressed="false" title="Toggle Theater Mode (T)">
-            Theater <span class="kbd-hint">[T]</span>
+            <span data-i18n="player.theater">Theater</span> <span class="kbd-hint">[T]</span>
           </button>
-          <button id="share-btn" class="btn" type="button" title="Copy direct link to this session">
+          <button id="share-btn" class="btn" type="button" title="Copy direct link to this session" data-i18n="player.copyLink">
             Copy Link
           </button>
           <a
@@ -1427,23 +1427,23 @@
 
       <div id="next-live-banner" class="next-live-banner" aria-label="Next live broadcast">
         <div class="next-live-main">
-          <span class="next-live-badge">● Next Live</span>
+          <span class="next-live-badge" data-i18n="nextlive.badge">● Next Live</span>
           <span id="next-live-when" class="next-live-text">Sun, Dec 27 · 14:00–17:30 ICT</span>
           <span id="next-live-guests" class="next-live-guests">Rico Cassaza, Enea &amp; Tashi</span>
         </div>
-        <a class="next-live-link" href="#schedule">Full Schedule ↓</a>
+        <a class="next-live-link" href="#schedule" data-i18n="nextlive.fullSchedule">Full Schedule ↓</a>
       </div>
     </section>
 
     <section class="archive-section" aria-labelledby="archive-heading">
       <div class="section-header">
         <div class="section-header-left">
-          <h2 id="archive-heading" class="section-title">Recent Transmissions</h2>
-          <span class="section-hint">Drag to scrub · ← / → to step</span>
+          <h2 id="archive-heading" class="section-title" data-i18n="reel.title">Recent Transmissions</h2>
+          <span class="section-hint" data-i18n="reel.hint">Drag to scrub · ← / → to step</span>
         </div>
         <div class="section-header-right">
           <span id="archive-note" class="section-note">82 total sessions</span>
-          <button id="reel-toggle" class="reel-toggle" type="button" aria-pressed="false">
+          <button id="reel-toggle" class="reel-toggle" type="button" aria-pressed="false" data-i18n="reel.pause">
             Pause Reel
           </button>
         </div>
@@ -1458,19 +1458,19 @@
     <section id="about" class="about-section" aria-labelledby="about-heading">
       <div class="section-header">
         <div class="section-header-left">
-          <h2 id="about-heading" class="section-title">About &amp; Community</h2>
+          <h2 id="about-heading" class="section-title" data-i18n="about.title">About &amp; Community</h2>
           <span class="section-hint">Da Nang · Central Vietnam</span>
         </div>
       </div>
 
       <div class="about-grid">
         <div class="about-card">
-          <span class="about-eyebrow">Independent Audiovisual Radio</span>
-          <h3 class="about-heading">Broadcasting underground sound &amp; culture from Da Nang.</h3>
-          <p class="about-copy">
+          <span class="about-eyebrow" data-i18n="about.eyebrow">Independent Audiovisual Radio</span>
+          <h3 class="about-heading" data-i18n="about.heading">Broadcasting underground sound &amp; culture from Da Nang.</h3>
+          <p class="about-copy" data-i18n="about.p1">
             Da Nang Community Radio (DNCR) is an independent, community-driven livestream and archive platform documenting DJs, live electronic performers, selectors, and creative voices across central Vietnam and visiting artists from around the world.
           </p>
-          <p class="about-copy">
+          <p class="about-copy" data-i18n="about.p2">
             We broadcast live sessions, interviews, and festival collaborations from studios, cafés, and riversides — preserving each transmission in the open archive.
           </p>
           <div class="about-links">
@@ -1481,18 +1481,18 @@
         </div>
 
         <div class="community-card">
-          <span class="about-eyebrow">Get Involved</span>
-          <h3 class="about-heading">Build the broadcast with us.</h3>
-          <p class="about-copy">
+          <span class="about-eyebrow" data-i18n="community.eyebrow">Get Involved</span>
+          <h3 class="about-heading" data-i18n="community.heading">Build the broadcast with us.</h3>
+          <p class="about-copy" data-i18n="community.p1">
             Passing through Da Nang with a record bag or live rig? Or want to help run audio, cameras, visuals, lighting, or editorial behind the scenes? Both tracks are open for 2027.
           </p>
           <div class="community-ctas">
             <a class="btn btn-accent" href="/get-involved?role=host">
-              <span>Host a Show / DJ Set</span>
+              <span data-i18n="community.host">Host a Show / DJ Set</span>
               <span>→</span>
             </a>
             <a class="btn" href="/get-involved?role=volunteer">
-              <span>Volunteer with DNCR</span>
+              <span data-i18n="community.volunteer">Volunteer with DNCR</span>
               <span>→</span>
             </a>
           </div>
@@ -1503,13 +1503,13 @@
     <section id="schedule" class="schedule-section" aria-labelledby="schedule-heading">
       <div class="section-header">
         <div class="section-header-left">
-          <h2 id="schedule-heading" class="section-title">Upcoming Broadcast Schedule</h2>
-          <span class="section-hint">Sundays · Live on YouTube</span>
+          <h2 id="schedule-heading" class="section-title" data-i18n="schedule.title">Upcoming Broadcast Schedule</h2>
+          <span class="section-hint" data-i18n="schedule.hint">Sundays · Live on YouTube</span>
         </div>
         <div class="section-header-right">
           <div class="tz-toggle" role="group" aria-label="Schedule timezone">
-            <button id="tz-ict-btn" class="tz-btn is-active" type="button" aria-pressed="true">ICT (Da Nang)</button>
-            <button id="tz-local-btn" class="tz-btn" type="button" aria-pressed="false">My Local Time</button>
+            <button id="tz-ict-btn" class="tz-btn is-active" type="button" aria-pressed="true" data-i18n="tz.ict">ICT (Da Nang)</button>
+            <button id="tz-local-btn" class="tz-btn" type="button" aria-pressed="false" data-i18n="tz.local">My Local Time</button>
           </div>
         </div>
       </div>
@@ -1518,8 +1518,8 @@
 
       <div class="schedule-open-callout">
         <div class="open-callout-copy">
-          <h3 class="open-callout-title">Open Sunday Slots — Jan &amp; Feb 2027</h3>
-          <p class="open-callout-desc">
+          <h3 class="open-callout-title" data-i18n="schedule.openTitle">Open Sunday Slots — Jan &amp; Feb 2027</h3>
+          <p class="open-callout-desc" data-i18n="schedule.openDesc">
             Broadcast windows (14:00–18:00 ICT) are open for visiting DJs, live electronic acts, local selectors, and community collectives.
           </p>
           <div class="open-date-pills" aria-label="Open Sunday dates">
@@ -1534,14 +1534,14 @@
             <span class="open-date-pill">Sun Feb 28</span>
           </div>
         </div>
-        <a class="btn btn-accent" href="/get-involved?role=host">Pitch a Show →</a>
+        <a class="btn btn-accent" href="/get-involved?role=host" data-i18n="schedule.pitchCta">Pitch a Show →</a>
       </div>
     </section>
 
     <section id="archive-grid" class="full-archive-section" aria-labelledby="full-archive-heading">
       <div class="section-header">
         <div class="section-header-left">
-          <h2 id="full-archive-heading" class="section-title">Full Archive</h2>
+          <h2 id="full-archive-heading" class="section-title" data-i18n="archive.title">Full Archive</h2>
           <span id="archive-grid-count" class="section-note">82 sessions</span>
         </div>
       </div>
@@ -1554,40 +1554,42 @@
             class="archive-search"
             type="search"
             placeholder="Search DJs, festivals, episodes…"
+            data-i18n-placeholder="archive.searchPlaceholder"
             autocomplete="off"
           />
           <button id="archive-search-clear" class="archive-search-clear hidden" type="button" aria-label="Clear search">×</button>
         </div>
 
         <div class="filter-chips" role="group" aria-label="Filter archive by category">
-          <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">All</button>
-          <button class="filter-chip" type="button" data-filter="dj" aria-pressed="false">DJ Sets</button>
-          <button class="filter-chip" type="button" data-filter="interview" aria-pressed="false">Interviews &amp; Talks</button>
-          <button class="filter-chip" type="button" data-filter="collab" aria-pressed="false">Collaborations</button>
+          <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true" data-i18n="archive.filter.all">All</button>
+          <button class="filter-chip" type="button" data-filter="dj" aria-pressed="false" data-i18n="archive.filter.dj">DJ Sets</button>
+          <button class="filter-chip" type="button" data-filter="interview" aria-pressed="false" data-i18n="archive.filter.interview">Interviews &amp; Talks</button>
+          <button class="filter-chip" type="button" data-filter="collab" aria-pressed="false" data-i18n="archive.filter.collab">Collaborations</button>
         </div>
       </div>
 
       <div id="archive-grid-list" class="archive-grid"></div>
       <div id="archive-more-bar" class="archive-more-bar hidden">
-        <button id="archive-load-more" class="btn btn-accent" type="button">Load More</button>
-        <button id="archive-show-all" class="btn" type="button">Show All</button>
+        <button id="archive-load-more" class="btn btn-accent" type="button" data-i18n="archive.loadMore">Load More</button>
+        <button id="archive-show-all" class="btn" type="button" data-i18n="archive.showAll">Show All</button>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>DA NANG COMMUNITY RADIO — AUDIOVISUAL RADIO FROM CENTRAL VIETNAM</span>
+      <span data-i18n="footer.tagline">DA NANG COMMUNITY RADIO — AUDIOVISUAL RADIO FROM CENTRAL VIETNAM</span>
       <div class="footer-links">
-        <a href="#schedule">Schedule</a>
-        <a href="#archive-grid">Archive</a>
-        <a href="/get-involved">Get Involved</a>
+        <a href="#schedule" data-i18n="nav.schedule">Schedule</a>
+        <a href="#archive-grid" data-i18n="nav.archive">Archive</a>
+        <a href="/get-involved" data-i18n="nav.involved">Get Involved</a>
         <a href="mailto:hello@dncr.app">hello@dncr.app</a>
         <a href="https://www.youtube.com/@DaNangCommunityRadio" target="_blank" rel="noopener noreferrer">@DaNangCommunityRadio</a>
       </div>
     </div>
   </footer>
 
+  <script src="/i18n.js"></script>
   <script src="/telemetry.js"></script>
   <script>
     (function () {

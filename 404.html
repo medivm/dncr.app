@@ -94,12 +94,12 @@
       </a>
 
       <nav class="header-nav" aria-label="Primary Navigation">
-        <a class="nav-link" href="/">On Air</a>
-        <a class="nav-link" href="/clipsmas">Clipsmas</a>
-        <a class="nav-link" href="/#schedule">Schedule</a>
-        <a class="nav-link" href="/#archive-grid">Archive</a>
-        <a class="nav-link" href="/#about">About</a>
-        <a class="nav-link nav-link-accent" href="/get-involved">Get Involved</a>
+        <a class="nav-link" href="/" data-i18n="nav.onair">On Air</a>
+        <a class="nav-link" href="/clipsmas" data-i18n="nav.clipsmas">Clipsmas</a>
+        <a class="nav-link" href="/#schedule" data-i18n="nav.schedule">Schedule</a>
+        <a class="nav-link" href="/#archive-grid" data-i18n="nav.archive">Archive</a>
+        <a class="nav-link" href="/#about" data-i18n="nav.about">About</a>
+        <a class="nav-link nav-link-accent" href="/get-involved" data-i18n="nav.involved">Get Involved</a>
       </nav>
 
       <div class="header-meta">
@@ -116,41 +116,42 @@
   </header>
 
   <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation">
-    <a class="mobile-nav-link" href="/"><span>On Air</span><span>→</span></a>
-    <a class="mobile-nav-link" href="/#schedule"><span>Upcoming Schedule</span><span>→</span></a>
-    <a class="mobile-nav-link" href="/#archive-grid"><span>Full Archive</span><span>→</span></a>
-    <a class="mobile-nav-link" href="/#about"><span>About DNCR</span><span>→</span></a>
-    <a class="mobile-nav-link is-accent" href="/get-involved"><span>Get Involved</span><span>→</span></a>
+    <a class="mobile-nav-link" href="/"><span data-i18n="mnav.onair">On Air</span><span>→</span></a>
+    <a class="mobile-nav-link" href="/#schedule"><span data-i18n="mnav.schedule">Upcoming Schedule</span><span>→</span></a>
+    <a class="mobile-nav-link" href="/#archive-grid"><span data-i18n="mnav.archive">Full Archive</span><span>→</span></a>
+    <a class="mobile-nav-link" href="/#about"><span data-i18n="mnav.about">About DNCR</span><span>→</span></a>
+    <a class="mobile-nav-link is-accent" href="/get-involved"><span data-i18n="mnav.involved">Get Involved</span><span>→</span></a>
   </nav>
 
   <main class="main-content">
     <section class="not-found-section">
-      <span class="not-found-code">Error 404 · Off Frequency</span>
-      <h1 class="not-found-title">Signal not found.</h1>
-      <p class="not-found-copy">
+      <span class="not-found-code" data-i18n="err.code">Error 404 · Off Frequency</span>
+      <h1 class="not-found-title" data-i18n="err.title">Signal not found.</h1>
+      <p class="not-found-copy" data-i18n="err.copy">
         The link you followed doesn't match any broadcast, schedule, or page on Da Nang Community Radio.
       </p>
       <div class="not-found-actions">
-        <a class="btn btn-accent" href="/">Back to On Air →</a>
-        <a class="btn" href="/#schedule">Upcoming Schedule</a>
-        <a class="btn" href="/#archive-grid">Browse Archive</a>
-        <a class="btn" href="/get-involved">Get Involved</a>
+        <a class="btn btn-accent" href="/" data-i18n="err.back">Back to On Air →</a>
+        <a class="btn" href="/#schedule" data-i18n="mnav.schedule">Upcoming Schedule</a>
+        <a class="btn" href="/#archive-grid" data-i18n="mnav.archive">Full Archive</a>
+        <a class="btn" href="/get-involved" data-i18n="nav.involved">Get Involved</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>DA NANG COMMUNITY RADIO — AUDIOVISUAL RADIO FROM CENTRAL VIETNAM</span>
+      <span data-i18n="footer.tagline">DA NANG COMMUNITY RADIO — AUDIOVISUAL RADIO FROM CENTRAL VIETNAM</span>
       <div class="footer-links">
-        <a href="/">On Air</a>
-        <a href="/#schedule">Schedule</a>
-        <a href="/get-involved">Get Involved</a>
+        <a href="/" data-i18n="nav.onair">On Air</a>
+        <a href="/#schedule" data-i18n="nav.schedule">Schedule</a>
+        <a href="/get-involved" data-i18n="nav.involved">Get Involved</a>
         <a href="mailto:hello@dncr.app">hello@dncr.app</a>
       </div>
     </div>
   </footer>
 
+  <script src="/i18n.js"></script>
   <script src="/telemetry.js"></script>
 </body>
 </html>
