@@ -83,8 +83,8 @@
     });
   }
 
-  // 1px vermilion scroll progress signal line on sticky header
-  if (siteHeader && !prefersReducedMotion.matches) {
+  // 2px vermilion scroll progress signal line on sticky header
+  if (siteHeader) {
     const progressLine = document.createElement("div");
     progressLine.className = "scroll-progress";
     progressLine.setAttribute("aria-hidden", "true");
