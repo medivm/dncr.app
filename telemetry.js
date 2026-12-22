@@ -54,7 +54,15 @@
 
   // Mobile navigation drawer
   if (mobileMenuBtn && mobileNav) {
+    const syncMobileNavTop = () => {
+      if (!siteHeader) return;
+      const bottom = Math.max(0, Math.round(siteHeader.getBoundingClientRect().bottom));
+      mobileNav.style.top = `${bottom}px`;
+      mobileNav.style.maxHeight = `calc(100vh - ${bottom}px)`;
+    };
+
     const setMenuOpen = (open) => {
+      if (open) syncMobileNavTop();
       mobileNav.classList.toggle("is-open", open);
       mobileMenuBtn.setAttribute("aria-expanded", String(open));
       mobileMenuBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
@@ -64,6 +72,14 @@
     mobileMenuBtn.addEventListener("click", () => {
       setMenuOpen(!mobileNav.classList.contains("is-open"));
     });
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (mobileNav.classList.contains("is-open")) syncMobileNavTop();
+      },
+      { passive: true }
+    );
 
     mobileNav.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => setMenuOpen(false));
