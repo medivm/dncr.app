@@ -527,8 +527,8 @@
 
           <div class="form-grid">
             <div class="field">
-              <label class="field-label" for="host-name">Name / Artist Name<span class="field-req">*</span></label>
-              <input id="host-name" name="name" class="field-input" type="text" required placeholder="e.g. DJ Name / Project" />
+              <label class="field-label" for="host-name"><span data-i18n="gi.f.artist">Name / Artist Name</span><span class="field-req">*</span></label>
+              <input id="host-name" name="name" class="field-input" type="text" required placeholder="e.g. DJ Name / Project" data-i18n-placeholder="gi.ph.artist" />
               <span class="field-error hidden" data-error-for="host-name"></span>
             </div>
 
@@ -540,59 +540,59 @@
 
             <div class="field">
               <label class="field-label" for="host-instagram">Instagram</label>
-              <input id="host-instagram" name="instagram" class="field-input" type="text" placeholder="@handle or profile URL" />
+              <input id="host-instagram" name="instagram" class="field-input" type="text" placeholder="@handle or profile URL" data-i18n-placeholder="gi.ph.instagram" />
             </div>
 
             <div class="field">
-              <label class="field-label" for="host-location">Location / Visiting Dates</label>
-              <input id="host-location" name="location" class="field-input" type="text" placeholder="e.g. Da Nang local / Visiting Jan 12–20" />
+              <label class="field-label" for="host-location"><span data-i18n="gi.f.visiting">Location / Visiting Dates</span></label>
+              <input id="host-location" name="location" class="field-input" type="text" placeholder="e.g. Da Nang local / Visiting Jan 12–20" data-i18n-placeholder="gi.ph.visiting" />
             </div>
 
             <div class="field">
-              <label class="field-label" for="host-format">Show Format<span class="field-req">*</span></label>
+              <label class="field-label" for="host-format"><span data-i18n="gi.f.format">Show Format</span><span class="field-req">*</span></label>
               <select id="host-format" name="format" class="field-select" required>
-                <option value="">Select format…</option>
-                <option value="DJ Set">DJ Set (60 min)</option>
-                <option value="Live Set">Live Set / Hardware / Hybrid</option>
-                <option value="Interview & Talk">Interview &amp; Talk (30 min)</option>
-                <option value="Collective Takeover">Collective / Label Takeover (2–4 hrs)</option>
+                <option value="" data-i18n="gi.o.select">Select format…</option>
+                <option value="DJ Set" data-i18n="gi.o.dj">DJ Set (60 min)</option>
+                <option value="Live Set" data-i18n="gi.o.live">Live Set / Hardware / Hybrid</option>
+                <option value="Interview & Talk" data-i18n="gi.o.talk">Interview &amp; Talk (30 min)</option>
+                <option value="Collective Takeover" data-i18n="gi.o.takeover">Collective / Label Takeover (2–4 hrs)</option>
               </select>
               <span class="field-error hidden" data-error-for="host-format"></span>
             </div>
 
             <div class="field">
-              <label class="field-label" for="host-window">Preferred Sunday ICT Window</label>
+              <label class="field-label" for="host-window"><span data-i18n="gi.f.window">Preferred Sunday ICT Window</span></label>
               <select id="host-window" name="window" class="field-select">
-                <option value="Flexible (any open Sunday ICT slot)">Flexible — any open Sunday</option>
-                <option value="Jan 2027 — Sun 14:00–16:00 ICT">Jan 2027 · 14:00–16:00 ICT</option>
-                <option value="Jan 2027 — Sun 16:00–18:00 ICT">Jan 2027 · 16:00–18:00 ICT</option>
-                <option value="Feb 2027 — Sun 14:00–16:00 ICT">Feb 2027 · 14:00–16:00 ICT</option>
-                <option value="Feb 2027 — Sun 16:00–18:00 ICT">Feb 2027 · 16:00–18:00 ICT</option>
-                <option value="Midweek pre-record (flexible)">Midweek pre-record (flexible)</option>
+                <option value="Flexible (any open Sunday ICT slot)" data-i18n="gi.o.flexible">Flexible — any open Sunday</option>
+                <option value="Jan 2027 — Sun 14:00–16:00 ICT" data-i18n="gi.o.jan1">Jan 2027 · 14:00–16:00 ICT</option>
+                <option value="Jan 2027 — Sun 16:00–18:00 ICT" data-i18n="gi.o.jan2">Jan 2027 · 16:00–18:00 ICT</option>
+                <option value="Feb 2027 — Sun 14:00–16:00 ICT" data-i18n="gi.o.feb1">Feb 2027 · 14:00–16:00 ICT</option>
+                <option value="Feb 2027 — Sun 16:00–18:00 ICT" data-i18n="gi.o.feb2">Feb 2027 · 16:00–18:00 ICT</option>
+                <option value="Midweek pre-record (flexible)" data-i18n="gi.o.midweek">Midweek pre-record (flexible)</option>
               </select>
             </div>
 
             <div class="field">
-              <label class="field-label" for="host-genres">Genres / Sounds</label>
-              <input id="host-genres" name="genres" class="field-input" type="text" placeholder="e.g. Deep House, Dub, Breakbeat, Ambient" />
+              <label class="field-label" for="host-genres"><span data-i18n="gi.f.genres">Genres / Sounds</span></label>
+              <input id="host-genres" name="genres" class="field-input" type="text" placeholder="e.g. Deep House, Dub, Breakbeat, Ambient" data-i18n-placeholder="gi.ph.genres" />
             </div>
 
             <div class="field">
-              <label class="field-label" for="host-mix">Mix / Clip Link</label>
+              <label class="field-label" for="host-mix"><span data-i18n="gi.f.mix">Mix / Clip Link</span></label>
               <input id="host-mix" name="mixLink" class="field-input" type="url" placeholder="https://soundcloud.com/..." />
               <span class="field-error hidden" data-error-for="host-mix"></span>
             </div>
 
             <div class="field is-full">
-              <label class="field-label" for="host-bio">Show Concept &amp; Bio<span class="field-req">*</span></label>
-              <textarea id="host-bio" name="bio" class="field-textarea" required placeholder="Tell us about your sound, any special gear or collaborators, and what you'd like to share on DNCR."></textarea>
+              <label class="field-label" for="host-bio"><span data-i18n="gi.f.bio">Show Concept &amp; Bio</span><span class="field-req">*</span></label>
+              <textarea id="host-bio" name="bio" class="field-textarea" required placeholder="Tell us about your sound, any special gear or collaborators, and what you'd like to share on DNCR." data-i18n-placeholder="gi.ph.bio"></textarea>
               <span class="field-error hidden" data-error-for="host-bio"></span>
             </div>
           </div>
 
           <div class="form-actions">
-            <span id="host-status" class="form-status">Prepares a formatted pitch ready to email to hello@dncr.app.</span>
-            <button class="btn btn-accent" type="submit">Review &amp; Send Pitch →</button>
+            <span id="host-status" class="form-status" data-i18n="gi.status.host">Prepares a formatted pitch ready to email to hello@dncr.app.</span>
+            <button class="btn btn-accent" type="submit" data-i18n="gi.submit.host">Review &amp; Send Pitch →</button>
           </div>
         </form>
 
@@ -605,8 +605,8 @@
 
           <div class="form-grid">
             <div class="field">
-              <label class="field-label" for="vol-name">Name<span class="field-req">*</span></label>
-              <input id="vol-name" name="name" class="field-input" type="text" required placeholder="Your full name" />
+              <label class="field-label" for="vol-name"><span data-i18n="gi.f.name">Name</span><span class="field-req">*</span></label>
+              <input id="vol-name" name="name" class="field-input" type="text" required placeholder="Your full name" data-i18n-placeholder="gi.ph.name" />
               <span class="field-error hidden" data-error-for="vol-name"></span>
             </div>
 
@@ -618,48 +618,48 @@
 
             <div class="field">
               <label class="field-label" for="vol-instagram">Instagram</label>
-              <input id="vol-instagram" name="instagram" class="field-input" type="text" placeholder="@handle or profile URL" />
+              <input id="vol-instagram" name="instagram" class="field-input" type="text" placeholder="@handle or profile URL" data-i18n-placeholder="gi.ph.instagram" />
             </div>
 
             <div class="field">
-              <label class="field-label" for="vol-location">Location</label>
-              <input id="vol-location" name="location" class="field-input" type="text" placeholder="e.g. Da Nang, Hoi An, Remote" />
+              <label class="field-label" for="vol-location"><span data-i18n="gi.f.location">Location</span></label>
+              <input id="vol-location" name="location" class="field-input" type="text" placeholder="e.g. Da Nang, Hoi An, Remote" data-i18n-placeholder="gi.ph.location" />
             </div>
 
             <div class="field is-full">
-              <span class="field-label">Crew Roles (Select one or more)<span class="field-req">*</span></span>
+              <span class="field-label"><span data-i18n="gi.f.roles">Crew Roles (Select one or more)</span><span class="field-req">*</span></span>
               <div class="crew-roles-grid">
-                <label class="crew-chip"><input type="checkbox" name="roles" value="Audio & Stream Tech" /><span>Audio &amp; Stream Tech</span></label>
-                <label class="crew-chip"><input type="checkbox" name="roles" value="Camera & Video" /><span>Camera &amp; Video</span></label>
-                <label class="crew-chip"><input type="checkbox" name="roles" value="Lighting & Set Design" /><span>Lighting &amp; Set Design</span></label>
-                <label class="crew-chip"><input type="checkbox" name="roles" value="Graphic Design & Motion" /><span>Graphic Design &amp; Motion</span></label>
-                <label class="crew-chip"><input type="checkbox" name="roles" value="Social Media & Editorial" /><span>Social Media &amp; Editorial</span></label>
-                <label class="crew-chip"><input type="checkbox" name="roles" value="Artist Hospitality" /><span>Artist Hospitality</span></label>
+                <label class="crew-chip"><input type="checkbox" name="roles" value="Audio & Stream Tech" /><span data-i18n="gi.r.audio">Audio &amp; Stream Tech</span></label>
+                <label class="crew-chip"><input type="checkbox" name="roles" value="Camera & Video" /><span data-i18n="gi.r.camera">Camera &amp; Video</span></label>
+                <label class="crew-chip"><input type="checkbox" name="roles" value="Lighting & Set Design" /><span data-i18n="gi.r.lighting">Lighting &amp; Set Design</span></label>
+                <label class="crew-chip"><input type="checkbox" name="roles" value="Graphic Design & Motion" /><span data-i18n="gi.r.design">Graphic Design &amp; Motion</span></label>
+                <label class="crew-chip"><input type="checkbox" name="roles" value="Social Media & Editorial" /><span data-i18n="gi.r.social">Social Media &amp; Editorial</span></label>
+                <label class="crew-chip"><input type="checkbox" name="roles" value="Artist Hospitality" /><span data-i18n="gi.r.hospitality">Artist Hospitality</span></label>
               </div>
               <span class="field-error hidden" data-error-for="vol-roles"></span>
             </div>
 
             <div class="field">
-              <label class="field-label" for="vol-availability">Availability</label>
-              <input id="vol-availability" name="availability" class="field-input" type="text" placeholder="e.g. Sundays 13:00–18:00 ICT, remote weekdays" />
+              <label class="field-label" for="vol-availability"><span data-i18n="gi.f.availability">Availability</span></label>
+              <input id="vol-availability" name="availability" class="field-input" type="text" placeholder="e.g. Sundays 13:00–18:00 ICT, remote weekdays" data-i18n-placeholder="gi.ph.availability" />
             </div>
 
             <div class="field">
-              <label class="field-label" for="vol-portfolio">Portfolio / Work Link</label>
+              <label class="field-label" for="vol-portfolio"><span data-i18n="gi.f.portfolio">Portfolio / Work Link</span></label>
               <input id="vol-portfolio" name="portfolio" class="field-input" type="url" placeholder="https://..." />
               <span class="field-error hidden" data-error-for="vol-portfolio"></span>
             </div>
 
             <div class="field is-full">
-              <label class="field-label" for="vol-experience">Experience &amp; Why DNCR<span class="field-req">*</span></label>
-              <textarea id="vol-experience" name="experience" class="field-textarea" required placeholder="Share a bit about your background, skills you'd like to practice, and what excites you about community radio in Da Nang."></textarea>
+              <label class="field-label" for="vol-experience"><span data-i18n="gi.f.experience">Experience &amp; Why DNCR</span><span class="field-req">*</span></label>
+              <textarea id="vol-experience" name="experience" class="field-textarea" required placeholder="Share a bit about your background, skills you'd like to practice, and what excites you about community radio in Da Nang." data-i18n-placeholder="gi.ph.experience"></textarea>
               <span class="field-error hidden" data-error-for="vol-experience"></span>
             </div>
           </div>
 
           <div class="form-actions">
-            <span id="vol-status" class="form-status">Prepares a formatted summary ready to email to hello@dncr.app.</span>
-            <button class="btn btn-accent" type="submit">Review &amp; Send Application →</button>
+            <span id="vol-status" class="form-status" data-i18n="gi.status.vol">Prepares a formatted summary ready to email to hello@dncr.app.</span>
+            <button class="btn btn-accent" type="submit" data-i18n="gi.submit.vol">Review &amp; Send Application →</button>
           </div>
         </form>
 
@@ -667,7 +667,7 @@
         <div id="confirmation-panel" class="confirmation-panel hidden" aria-live="polite">
           <span class="confirm-badge" data-i18n="gi.confirm.badge">✓ Ready to Send</span>
           <h2 id="confirm-title" class="confirm-title" data-i18n="gi.confirm.title">Submission Summary Prepared</h2>
-          <p id="confirm-copy" class="confirm-copy">
+          <p id="confirm-copy" class="confirm-copy" data-i18n="gi.confirm.copyText">
             Your details look good. Send this summary straight to our team via email, or copy it to paste into Instagram DM or your preferred mail app.
           </p>
           <pre id="summary-box" class="summary-box"></pre>
@@ -683,29 +683,29 @@
         <div class="sidebar-card">
           <h2 class="sidebar-title" data-i18n="gi.side.guidelines">Broadcast Guidelines</h2>
           <ul class="sidebar-list">
-            <li>Live broadcasts run Sundays <strong>14:00–18:00 ICT (UTC+7)</strong> from Da Nang.</li>
-            <li>Standard DJ sets are 60 minutes; interviews are 30 minutes; live hardware sets can be 30–60 minutes.</li>
-            <li>All styles welcome — underground electronic, vinyl, world, dub, jazz, ambient, hip-hop, and experimental.</li>
-            <li>Please arrive 30 minutes early for audio/video check and camera framing.</li>
+            <li data-i18n="gi.g1">Live broadcasts run between 14:00 and 18:00 ICT (UTC+7) on Sundays from Da Nang. End times depend on the lineup.</li>
+            <li data-i18n="gi.g2">Standard DJ sets are 60 minutes; interviews are 30 minutes; live hardware sets can be 30–60 minutes.</li>
+            <li data-i18n="gi.g3">All styles welcome — underground electronic, vinyl, world, dub, jazz, ambient, hip-hop, and experimental.</li>
+            <li data-i18n="gi.g4">Please arrive 30 minutes early for audio/video check and camera framing.</li>
           </ul>
         </div>
 
         <div class="sidebar-card">
           <h2 class="sidebar-title" data-i18n="gi.side.dates">Open Sunday Dates</h2>
           <p class="sidebar-meta">
-            <strong>Jan 2027:</strong> 3, 10, 17, 24, 31<br />
-            <strong>Feb 2027:</strong> 7, 14, 21, 28
+            <strong data-i18n="gi.jan">Jan 2027:</strong> 3, 10, 17, 24, 31<br />
+            <strong data-i18n="gi.feb">Feb 2027:</strong> 7, 14, 21, 28
           </p>
           <p class="field-hint">
-            Dec 20 &amp; 27, 2026 are booked — view those lineups on the <a href="/#schedule" style="text-decoration: underline;">Upcoming Schedule</a>.
+<span data-i18n="gi.booked">Booked dates and lineups are on the</span> <a href="/#schedule" style="text-decoration: underline;" data-i18n="mnav.schedule">Upcoming Schedule</a>.
           </p>
         </div>
 
         <div class="sidebar-card">
           <h2 class="sidebar-title" data-i18n="gi.side.values">Community Values</h2>
           <ul class="sidebar-list">
-            <li>Respect artists, volunteers, venues, and viewers — zero tolerance for harassment or discrimination.</li>
-            <li>DNCR is independent and community-powered. Clear communication and reliability keep the stream on air.</li>
+            <li data-i18n="gi.v1">Respect artists, volunteers, venues, and viewers — zero tolerance for harassment or discrimination.</li>
+            <li data-i18n="gi.v2">DNCR is independent and community-powered. Clear communication and reliability keep the stream on air.</li>
           </ul>
         </div>
 
@@ -734,13 +734,14 @@
     </div>
   </footer>
 
-  <script src="/i18n.js?v=20261222c"></script>
+  <script src="/i18n.js?v=20261222d"></script>
   <script src="/telemetry.js?v=20261222c"></script>
   <script>
     (function () {
       // Optional server endpoint hook (leave empty for client-side email/copy flow)
       const FORM_ENDPOINT = "";
       const CONTACT_EMAIL = "hello@dncr.app";
+      const t = (key, fallback) => (window.DNCR_I18N ? window.DNCR_I18N.t(key, fallback) : fallback);
 
       const tabHost = document.getElementById("tab-host");
       const tabVolunteer = document.getElementById("tab-volunteer");
@@ -828,7 +829,7 @@
         let sentRemotely = false;
         if (FORM_ENDPOINT) {
           try {
-            statusEl.textContent = "Submitting…";
+            statusEl.textContent = t("gi.submitting", "Submitting…");
             const res = await fetch(FORM_ENDPOINT, {
               method: "POST",
               headers: { "content-type": "application/json" },
@@ -841,11 +842,11 @@
         }
 
         if (sentRemotely) {
-          confirmTitle.textContent = "Submission Received";
-          confirmCopy.textContent = "Thanks for reaching out to DNCR! We received your submission and kept a copy below for your records or direct email follow-up.";
+          confirmTitle.textContent = t("gi.received.title", "Submission Received");
+          confirmCopy.textContent = t("gi.received.copy", "Thanks for reaching out to DNCR! We received your submission and kept a copy below for your records or direct email follow-up.");
         } else {
-          confirmTitle.textContent = "Submission Summary Prepared";
-          confirmCopy.textContent = "Click \"Send via Email ↗\" to send this pre-filled message to hello@dncr.app, or copy the summary to paste anywhere.";
+          confirmTitle.textContent = t("gi.confirm.title", "Submission Summary Prepared");
+          confirmCopy.textContent = t("gi.confirm.next", "One step left: tap \"Send via Email ↗\" to send this to hello@dncr.app. No email app? Copy the summary and paste it into any message to us.");
         }
 
         panelHost.classList.add("hidden");
@@ -873,14 +874,14 @@
         const statusEl = document.getElementById("host-status");
 
         let valid = true;
-        if (!name) { setFieldError("host-name", "Please enter your name or artist name."); valid = false; }
-        if (!email || !isValidEmail(email)) { setFieldError("host-email", "Please enter a valid email address."); valid = false; }
-        if (!format) { setFieldError("host-format", "Please select a show format."); valid = false; }
-        if (!isValidUrl(mixLink)) { setFieldError("host-mix", "Please enter a full URL starting with https://"); valid = false; }
-        if (!bio || bio.length < 15) { setFieldError("host-bio", "Please share a short concept or bio (at least 15 characters)."); valid = false; }
+        if (!name) { setFieldError("host-name", t("gi.e.artist", "Please enter your name or artist name.")); valid = false; }
+        if (!email || !isValidEmail(email)) { setFieldError("host-email", t("gi.e.email", "Please enter a valid email address.")); valid = false; }
+        if (!format) { setFieldError("host-format", t("gi.e.format", "Please select a show format.")); valid = false; }
+        if (!isValidUrl(mixLink)) { setFieldError("host-mix", t("gi.e.url", "Please enter a full URL starting with https://")); valid = false; }
+        if (!bio || bio.length < 15) { setFieldError("host-bio", t("gi.e.bio", "Please share a short concept or bio (at least 15 characters).")); valid = false; }
 
         if (!valid) {
-          statusEl.textContent = "Please fix the highlighted fields above.";
+          statusEl.textContent = t("gi.e.fix", "Please fix the highlighted fields above.");
           statusEl.classList.add("is-error");
           return;
         }
@@ -929,14 +930,14 @@
         const statusEl = document.getElementById("vol-status");
 
         let valid = true;
-        if (!name) { setFieldError("vol-name", "Please enter your name."); valid = false; }
-        if (!email || !isValidEmail(email)) { setFieldError("vol-email", "Please enter a valid email address."); valid = false; }
-        if (roles.length === 0) { setFieldError("vol-roles", "Please select at least one crew role."); valid = false; }
-        if (!isValidUrl(portfolio)) { setFieldError("vol-portfolio", "Please enter a full URL starting with https://"); valid = false; }
-        if (!experience || experience.length < 15) { setFieldError("vol-experience", "Please share a short note about your experience (at least 15 characters)."); valid = false; }
+        if (!name) { setFieldError("vol-name", t("gi.e.name", "Please enter your name.")); valid = false; }
+        if (!email || !isValidEmail(email)) { setFieldError("vol-email", t("gi.e.email", "Please enter a valid email address.")); valid = false; }
+        if (roles.length === 0) { setFieldError("vol-roles", t("gi.e.roles", "Please select at least one crew role.")); valid = false; }
+        if (!isValidUrl(portfolio)) { setFieldError("vol-portfolio", t("gi.e.url", "Please enter a full URL starting with https://")); valid = false; }
+        if (!experience || experience.length < 15) { setFieldError("vol-experience", t("gi.e.experience", "Please share a short note about your experience (at least 15 characters).")); valid = false; }
 
         if (!valid) {
-          statusEl.textContent = "Please fix the highlighted fields above.";
+          statusEl.textContent = t("gi.e.fix", "Please fix the highlighted fields above.");
           statusEl.classList.add("is-error");
           return;
         }
@@ -969,12 +970,12 @@
       copySummaryBtn.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(lastSummaryText);
-          copySummaryBtn.textContent = "Copied ✓";
+          copySummaryBtn.textContent = t("player.copied", "Copied ✓");
         } catch (_) {
-          copySummaryBtn.textContent = "Select & Copy Above";
+          copySummaryBtn.textContent = t("gi.copyManual", "Select & Copy Above");
         }
         setTimeout(() => {
-          copySummaryBtn.textContent = "Copy Summary";
+          copySummaryBtn.textContent = t("gi.confirm.copy", "Copy Summary");
         }, 1800);
       });
 
