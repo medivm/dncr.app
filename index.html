@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=20261222b" />
+  <link rel="stylesheet" href="/styles.css?v=20261222c" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -657,7 +657,7 @@
       top: 0.45rem;
       left: 0.45rem;
       padding: 0.18rem 0.45rem;
-      background-color: rgba(14, 14, 13, 0.88);
+      background-color: rgba(14, 14, 13, 0.9);
       border: 1px solid var(--accent);
       font-family: var(--mono);
       font-size: 0.62rem;
@@ -665,10 +665,37 @@
       text-transform: uppercase;
       color: var(--text);
       display: none;
+      align-items: center;
+      gap: 0.35rem;
+      z-index: 2;
     }
 
-    .archive-card.is-active .archive-playing-badge {
+    .archive-playing-badge::before {
+      content: "";
       display: inline-block;
+      width: 2px;
+      height: 8px;
+      background-color: var(--accent);
+      box-shadow: 4px 0 0 var(--accent), 8px 0 0 var(--accent);
+      margin-right: 8px;
+      animation: mini-eq 0.75s ease-in-out infinite alternate;
+    }
+
+    @keyframes mini-eq {
+      0% { transform: scaleY(0.35); transform-origin: bottom; }
+      50% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0.55); transform-origin: bottom; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .archive-playing-badge::before {
+        animation: none;
+      }
+    }
+
+    .archive-card.is-active .archive-playing-badge,
+    .archive-grid-card.is-active .archive-playing-badge {
+      display: inline-flex;
     }
 
     .archive-body {
@@ -1589,8 +1616,8 @@
     </div>
   </footer>
 
-  <script src="/i18n.js?v=20261222b"></script>
-  <script src="/telemetry.js?v=20261222b"></script>
+  <script src="/i18n.js?v=20261222c"></script>
+  <script src="/telemetry.js?v=20261222c"></script>
   <script>
     (function () {
       const DEFAULT_DESC =

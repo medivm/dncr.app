@@ -26,6 +26,31 @@
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
+  scrollbar-color: #3d3b36 #0e0e0d;
+  scrollbar-width: thin;
+}
+
+::selection {
+  background-color: rgba(224, 79, 51, 0.36);
+  color: var(--text);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0e0e0d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #33312d;
+  border: 2px solid #0e0e0d;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4e4b45;
 }
 
 body {
@@ -762,5 +787,104 @@ textarea:focus-visible {
 @media (max-width: 480px) {
   .status-indicator {
     display: none;
+  }
+}
+
+/* Beautifying polish bundle: hover sheen, vignette, scroll-reveal */
+.archive-grid-card,
+.schedule-day-card,
+.about-card,
+.community-card,
+.day-card.is-announced {
+  position: relative;
+}
+
+.archive-grid-card::after,
+.schedule-day-card::after,
+.about-card::after,
+.community-card::after,
+.day-card.is-announced::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(243, 240, 232, 0.055) 0%,
+    transparent 38%,
+    rgba(224, 79, 51, 0.05) 100%
+  );
+  transition: opacity 0.25s ease;
+}
+
+.archive-grid-card:hover::after,
+.schedule-day-card:hover::after,
+.about-card:hover::after,
+.community-card:hover::after,
+.day-card.is-announced:hover::after {
+  opacity: 1;
+}
+
+.archive-grid-card:hover,
+.schedule-day-card:hover,
+.about-card:hover,
+.community-card:hover,
+.day-card.is-announced:hover {
+  border-color: rgba(224, 79, 51, 0.45);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(224, 79, 51, 0.14);
+}
+
+/* Warm film-frame vignette over thumbnails */
+.archive-thumb::after,
+.day-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 28px rgba(7, 7, 6, 0.52);
+  transition: box-shadow 0.25s ease;
+}
+
+.archive-card:hover .archive-thumb::after,
+.archive-grid-card:hover .archive-thumb::after,
+.day-card.is-announced:hover .day-visual::after {
+  box-shadow: inset 0 0 16px rgba(7, 7, 6, 0.28);
+}
+
+.archive-card:hover .archive-thumb img,
+.archive-grid-card:hover .archive-thumb img,
+.day-card.is-announced:hover .day-visual img {
+  filter: contrast(1.06) saturate(1.08);
+}
+
+/* Scroll-reveal stagger */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-item.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .archive-grid-card::after,
+  .schedule-day-card::after,
+  .about-card::after,
+  .community-card::after,
+  .day-card.is-announced::after {
+    transition: none;
   }
 }

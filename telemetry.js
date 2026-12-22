@@ -230,4 +230,35 @@
       }
     }
   }
+
+  // Smooth scroll-reveal stagger for editorial cards (one-shot, GPU-only)
+  if (!prefersReducedMotion.matches && "IntersectionObserver" in window) {
+    const revealTargets = Array.from(
+      document.querySelectorAll(".about-card, .community-card, .schedule-day-card, .schedule-open-callout, .spotlight-card, .day-card, .sidebar-card")
+    );
+    if (revealTargets.length > 0) {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          let batchIdx = 0;
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const node = entry.target;
+            node.style.setProperty("--reveal-delay", `${Math.min(batchIdx * 38, 220)}ms`);
+            node.classList.add("is-revealed");
+            revealObserver.unobserve(node);
+            batchIdx++;
+          });
+        },
+        { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
+      );
+
+      revealTargets.forEach((node) => {
+        const rect = node.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.92) {
+          node.classList.add("reveal-item");
+          revealObserver.observe(node);
+        }
+      });
+    }
+  }
 })();
