@@ -563,7 +563,7 @@
         <span id="countdown-sub" class="countdown-sub">BAND-IT on the Hoi An Riverside | DNCR x Orka Station</span>
         <div class="countdown-meta">
           <span>Dec 21 → Jan 1</span>
-          <span id="clipsmas-progress">2 / 12 Announced</span>
+          <span id="clipsmas-progress">3 / 12 Announced</span>
         </div>
       </div>
     </section>
@@ -669,7 +669,14 @@
           timeConfirmed: true,
           note: "Today's premiere",
         },
-        { day: 3, dateIso: "2026-12-23T10:00:00+00:00", title: null, videoId: null, timeConfirmed: false },
+        {
+          day: 3,
+          dateIso: "2026-12-23T10:00:00+00:00", // 17:00 ICT
+          title: "Red | DNCR x Danang Summer Fest",
+          videoId: "RU_yhC6UKhs",
+          timeConfirmed: true,
+          note: "Tomorrow's premiere",
+        },
         { day: 4, dateIso: "2026-12-24T10:00:00+00:00", title: null, videoId: null, timeConfirmed: false },
         { day: 5, dateIso: "2026-12-25T10:00:00+00:00", title: null, videoId: null, timeConfirmed: false },
         { day: 6, dateIso: "2026-12-26T10:00:00+00:00", title: null, videoId: null, timeConfirmed: false },
@@ -782,9 +789,9 @@
         el.tzLocalBtn.setAttribute("aria-pressed", String(useLocalTz));
         el.tzLocalBtn.textContent = useLocalTz ? `Local (${getLocalTzShortName()})` : "My Local Time";
 
-        const latestAnnounced = announcedItems[announcedItems.length - 1];
-        if (el.spotlightTime && latestAnnounced) {
-          el.spotlightTime.textContent = formatFullDateTime(latestAnnounced.dateIso);
+        const spotlightItem = CLIPSMAS_DAYS.find((d) => d.day === 2) || announcedItems[announcedItems.length - 1];
+        if (el.spotlightTime && spotlightItem) {
+          el.spotlightTime.textContent = formatFullDateTime(spotlightItem.dateIso);
         }
 
         el.grid.innerHTML = "";
