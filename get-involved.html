@@ -738,8 +738,8 @@
   <script src="/telemetry.js?v=20261222c"></script>
   <script>
     (function () {
-      // Optional server endpoint hook (leave empty for client-side email/copy flow)
-      const FORM_ENDPOINT = "";
+      // Cloudflare Pages Function endpoint (supports RESEND_API_KEY, WEBHOOK_URL, optional TURNSTILE_SECRET_KEY)
+      const FORM_ENDPOINT = "/api/submit";
       const CONTACT_EMAIL = "hello@dncr.app";
 
       const tabHost = document.getElementById("tab-host");
@@ -825,29 +825,47 @@
         summaryBox.textContent = summaryText;
         mailtoBtn.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summaryText)}`;
 
+        const activeForm = role === "volunteer" ? panelVolunteer : panelHost;
+        const submitBtn = activeForm.querySelector('button[type="submit"]');
+        const prevBtnText = submitBtn ? submitBtn.textContent : "";
+
         let sentRemotely = false;
         if (FORM_ENDPOINT) {
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Sending…";
+          }
           try {
             statusEl.textContent = "Submitting…";
+            statusEl.classList.remove("is-error");
             const res = await fetch(FORM_ENDPOINT, {
               method: "POST",
               headers: { "content-type": "application/json" },
               body: JSON.stringify({ role, ...payload }),
             });
-            sentRemotely = res.ok;
+            const data = await res.json().catch(() => null);
+            sentRemotely = Boolean(res.ok && data && data.ok && data.delivered);
           } catch (_) {
             sentRemotely = false;
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = prevBtnText;
+            }
           }
         }
 
         if (sentRemotely) {
           confirmTitle.textContent = "Submission Received";
-          confirmCopy.textContent = "Thanks for reaching out to DNCR! We received your submission and kept a copy below for your records or direct email follow-up.";
+          confirmCopy.textContent = "Thanks for reaching out to DNCR! We received your submission and kept a copy below for your records.";
         } else {
           confirmTitle.textContent = "Submission Summary Prepared";
           confirmCopy.textContent = "Click \"Send via Email ↗\" to send this pre-filled message to hello@dncr.app, or copy the summary to paste anywhere.";
         }
 
+        statusEl.textContent = sentRemotely
+          ? "Submission sent to DNCR."
+          : "Summary ready to email or copy.";
         panelHost.classList.add("hidden");
         panelVolunteer.classList.add("hidden");
         confirmationPanel.classList.remove("hidden");
