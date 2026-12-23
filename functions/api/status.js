@@ -4,13 +4,20 @@ const FALLBACK_VIDEO_ID = "75LBuMC3vFA";
 const FALLBACK_TITLE = "DNCR On The Air";
 const DEFAULT_DESC =
   "Latest transmission from Da Nang Community Radio — an independent audiovisual radio platform spotlighting DJs, selectors, and live electronic sessions from central Vietnam.";
+const EXCLUDED_VIDEO_IDS = new Set(["Fu4K2h1nSPY"]);
+const FETCH_TIMEOUT_MS = 4000;
+
+const JSON_HEADERS = {
+  "content-type": "application/json; charset=utf-8",
+  "cache-control": "public, max-age=30, s-maxage=30",
+};
+
+export async function onRequestHead() {
+  return new Response(null, { status: 200, headers: JSON_HEADERS });
+}
 
 export async function onRequestGet() {
-  const headers = {
-    "content-type": "application/json; charset=utf-8",
-    "cache-control": "public, max-age=30, s-maxage=30",
-  };
-
+  const headers = JSON_HEADERS;
   let liveStream = null;
 
   // 1. Check if the channel is currently broadcasting live
@@ -23,6 +30,7 @@ export async function onRequestGet() {
         cookie: "CONSENT=YES+cb.20210328-17-p0.en+FX+999;",
       },
       redirect: "follow",
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     });
 
     if (liveRes.ok) {
@@ -44,16 +52,19 @@ export async function onRequestGet() {
         };
       }
     }
-  } catch (_) {
-    // Proceed to RSS feed even if live check fails
+  } catch (err) {
+    console.error(JSON.stringify({ event: "live_check_failed", error: String(err) }));
   }
 
-  // 2. Fetch up to 15 full-length uploads (excluding Shorts) from YouTube RSS
+  // 2. Fetch up to 15 full-length uploads (excluding Shorts & placeholder streams) from YouTube RSS
   const archive = [];
   try {
     const rssRes = await fetch(
       `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`,
-      { cf: { cacheTtl: 30 } }
+      {
+        cf: { cacheTtl: 30 },
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      }
     );
 
     if (rssRes.ok) {
@@ -73,11 +84,14 @@ export async function onRequestGet() {
         const descMatch = entry.match(/<media:description>([\s\S]*?)<\/media:description>/);
 
         if (idMatch) {
+          const videoId = idMatch[1];
+          if (EXCLUDED_VIDEO_IDS.has(videoId)) continue;
+
           const title = titleMatch ? decodeHtmlEntities(stripCdata(titleMatch[1])).trim() : FALLBACK_TITLE;
           if (/#shorts\b/i.test(title)) continue;
 
           archive.push({
-            videoId: idMatch[1],
+            videoId,
             title,
             published: publishedMatch ? publishedMatch[1] : null,
             description: formatDescription(
@@ -87,8 +101,8 @@ export async function onRequestGet() {
         }
       }
     }
-  } catch (_) {
-    // Fall through with whatever was collected
+  } catch (err) {
+    console.error(JSON.stringify({ event: "rss_fetch_failed", error: String(err) }));
   }
 
   const latest = archive[0] || {
